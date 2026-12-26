@@ -1,4 +1,4 @@
-const C='sector-v1.4.26';
-self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);for(const p of ['./index.html','./manifest.json','./manifest.json?v=1426','./icon-192-v2.png','./icon-512-v2.png']){const r=await fetch(p,{cache:'reload'});if(!r.ok)throw Error(p);await c.put(p,r);}await self.skipWaiting();})()));
+const C='sector-v1.4.27';
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);for(const p of ['./index.html','./manifest.json','./manifest.json?v=1427','./icon-192-v2.png','./icon-512-v2.png']){const r=await fetch(p,{cache:'reload'});if(!r.ok)throw Error(p);await c.put(p,r);}await self.skipWaiting();})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('sector-v')&&k!==C)await caches.delete(k);await self.clients.claim();})()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith((async()=>{const c=await caches.open(C);try{const r=await fetch(e.request,{cache:'no-cache'});if(r.ok)return r;}catch{}return (await c.match(e.request))||(e.request.mode==='navigate'?await c.match('./index.html'):null)||Response.error();})());});
