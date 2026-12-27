@@ -1,0 +1,44 @@
+
+#blockbody5,#rank{--oppGreen:#6dce98;--oppRed:#ff7777;--oppGold:#d5b94d}
+html[data-theme^="light"] #blockbody5,html[data-theme^="light"] #rank{--oppGreen:#00865e;--oppRed:#c43838;--oppGold:#886800}
+#blockbody5>small{display:block;line-height:1.5}#blockbody5>small+small{margin-top:12px}
+#oppPeriods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 14px}#oppPeriods button{white-space:nowrap;padding:9px 2px;font-size:clamp(10px,3.2vw,14px)}
+.oppSubtitle{margin:12px 0 5px}.oppSubtitle small{display:block;margin-top:3px;font-size:11px}#oppMap>small{display:block;margin:5px 0}#oppRank{margin-top:14px}
+#oppRank .oppRankHead,#oppRank .oppRow{display:grid;grid-template-columns:minmax(0,1fr) 49px 49px 12px;align-items:center;gap:4px;padding:9px 8px;text-align:right}
+#oppRank .oppRankHead{padding-bottom:0}#oppRank .oppRankHead small:first-child{text-align:left}
+#oppRank .oppRow{margin:0;border:0;border-radius:0;background:var(--card);font-size:12px;font-variant-numeric:tabular-nums;min-height:44px}
+#oppRank .ranklabel{font-size:13px;gap:4px;white-space:normal;line-height:1.35}#oppRank .ranklabel i{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}#oppRank .oppItem.on{border-color:#42ad80}
+#oppRank .oppPositive{color:var(--oppGreen)}#oppRank .oppNegative{color:var(--oppRed)}#rank .oppStar,#oppRank .oppStar,#oppRank .oppGold{color:var(--oppGold)}.oppChevron{color:var(--muted)}
+#oppRank .oppInline{margin:0;padding:12px 10px;border:0;border-top:1px solid var(--border2);border-radius:0;background:var(--bg)}
+.oppMetrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.oppMetrics div>small{display:block;color:var(--fg);font-size:12px}.oppMetrics b{display:block;font-size:23px;margin-top:3px}.oppMetrics b small{color:inherit;font-size:12px;margin-left:3px}
+.oppDistTitle{display:flex;justify-content:space-between;align-items:center;gap:5px;border-top:1px solid var(--border2);padding-top:10px;margin-bottom:8px;font-weight:600;font-size:13px}.oppDistTitle small{font-size:11px;font-weight:400}
+#oppRank .oppInline svg{width:100%;height:auto;display:block}#oppRank .oppClose{display:flex;justify-content:center;align-items:center;gap:5px;background:transparent;border:0;margin:5px 0 0;padding:8px;color:var(--muted);font-size:12px;width:100%}
+
+/* RSOM typography and fixed-axis controls */
+#blockbody5>.oppSubtitle strong,#oppRank>strong{font-size:16.4px;line-height:1.4}
+#blockbody5 .oppSubtitle small{font-size:12px}
+#oppRank .oppRankHead,#oppRank .oppRow{grid-template-columns:minmax(0,1fr) 53px 53px 12px;gap:4px;padding-left:8px;padding-right:8px}
+#oppRank .oppRow{font-size:14px;min-height:48px}
+#oppRank .ranklabel{font-size:15px;line-height:1.35}
+#oppRank .oppMetrics>div>small{font-size:14px;color:var(--fg)}
+#oppRank .oppDistTitle{font-size:16.4px;flex-wrap:wrap}
+#oppRank .oppDistTitle small{font-size:12px}
+#oppRank .oppClose{font-size:14px}
+#blockbody5>small{display:block}
+#blockbody5>small+small{margin-top:8px}
+.oppMapTools{display:flex;align-items:center;justify-content:space-between;gap:5px}
+
+.oppRiskInfo{display:grid;grid-template-columns:1fr auto;gap:5px 8px;align-items:center;margin:6px 0 10px}
+.oppRiskInfo b{font-size:13px;font-variant-numeric:tabular-nums}
+.oppOverflow{display:block;color:var(--oppGold);margin:6px 0}
+.sectorOpp{margin:0 0 18px;padding:10px 0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);--sectorPos:#6dce98;--sectorNeg:#ff7777}.sectorOpp>strong{font-size:14px}.sectorOppGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0}.sectorOppGrid>div{background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:8px 2px;text-align:center;display:grid;gap:4px;font-variant-numeric:tabular-nums}.sectorOppGrid small{font-size:clamp(10px,3vw,12px);white-space:nowrap}.sectorOppGrid b{font-size:19px}.sectorOppGrid span{font-size:15px}.sectorOpp>small{display:block;font-size:11px;line-height:1.5}.sectorOppPos{color:var(--sectorPos)}.sectorOppNeg{color:var(--sectorNeg)}html[data-theme^="light"] .sectorOpp{--sectorPos:#00865e;--sectorNeg:#c43838}
+
+.simbox .simcontrols,.simbox .simhold{grid-template-columns:72px minmax(0,144px) auto;justify-content:start;gap:8px;margin:8px 0;}
+.simbox .simcontrols #virtualSimStart,.simbox .simcontrols #virtualSimRun,.simbox .simhold input,.simbox .simhold select{box-sizing:border-box;height:36px;min-height:36px;max-height:36px;margin:0;padding:4px 6px;font-size:16px;line-height:24px;min-width:0;}
+.simbox .simcontrols #virtualSimRun{width:60px;max-width:100%;}
+.simbox .simhold select{width:100%;}
+.simbox #simDays{grid-template-columns:72px minmax(0,80px) auto;}
+.simbox .simExportHead{gap:8px;align-items:center;min-width:0;margin:10px 0 6px;}
+.simbox .simPeriod{flex:1;min-width:0;font-size:12px;line-height:1.5;color:var(--muted);}
+.simbox .simPeriod .vsnote{margin:0;}
+.simbox .simExportHead .mapCamera{flex:0 0 36px;width:36px;min-width:36px;max-width:36px;height:36px;min-height:36px;margin:0;padding:7px;display:grid;place-items:center;}
