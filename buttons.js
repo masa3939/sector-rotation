@@ -4,8 +4,8 @@ function actionFeedback(id,label,failed=false){const b=typeof id==='string'?$(id
 function actionDone(id,label='完了'){actionFeedback(id,label)}
 function actionFail(id){actionFeedback(id,'失敗',true)}
 function actionResult(id,ok,label){if(ok)actionDone(id,label);else actionFail(id)}
-const actionIds=['menuSave','menuReset','masterSave','masterReset','masterImport','masterExport','qualityFileButton','qualityExport','qualityImport','virtualSimRun','btRun','btApply','btJson','btCsv','btCopy','btDeleteTemplate','btClearTemplate','refresh','refreshHistorical','refreshJP','connect','forget','snapshotCreate','snapshotRestore','reset'];
+const actionIds=['menuSave','menuReset','masterSave','masterReset','masterImport','masterExport','qualityFileButton','qualityExport','qualityImport','virtualSimRun','btRun','btApply','btJson','btCsv','btCopy','btDeleteTemplate','btClearTemplate','refresh','refreshHistorical','refreshJP','connect','saveConnection','forget','snapshotCreate','snapshotRestore','reset'];
 for(const id of actionIds){const b=$(id);if(b)b.classList.add('actionButton')}
-for(const id of ['btRun','virtualSimRun','masterSave','menuSave','btApply','qualityFileButton','refresh','refreshHistorical','refreshJP','connect'])$(id)?.classList.add('actionPrimary');
+for(const id of ['btRun','virtualSimRun','masterSave','menuSave','btApply','qualityFileButton','refresh','refreshHistorical','refreshJP','connect','saveConnection'])$(id)?.classList.add('actionPrimary');
 // Preserve existing guards and disabled state; clear stale feedback on a new permitted click.
 document.addEventListener('click',e=>{const b=e.target.closest('button.actionButton');if(!b||b.disabled)return;clearTimeout(actionTimers.get(b));delete b.dataset.actionState;delete b.dataset.actionLabel;},true);
