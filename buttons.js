@@ -4,7 +4,7 @@ function actionFeedback(id,label,failed=false){const b=typeof id==='string'?$(id
 function actionDone(id,label='完了'){actionFeedback(id,label)}
 function actionFail(id){actionFeedback(id,'失敗',true)}
 function actionResult(id,ok,label){if(ok)actionDone(id,label);else actionFail(id)}
-const actionIds=['menuSave','menuReset','masterSave','masterReset','masterImport','masterExport','qualityFileButton','qualityExport','qualityImport','virtualSimRun','btRun','btApply','btJson','btCsv','btCopy','btDeleteTemplate','btClearTemplate','refresh','refreshHistorical','refreshJP','connect','forget','backup','reset'];
+const actionIds=['menuSave','menuReset','masterSave','masterReset','masterImport','masterExport','qualityFileButton','qualityExport','qualityImport','virtualSimRun','btRun','btApply','btJson','btCsv','btCopy','btDeleteTemplate','btClearTemplate','refresh','refreshHistorical','refreshJP','connect','forget','snapshotCreate','snapshotRestore','reset'];
 for(const id of actionIds){const b=$(id);if(b)b.classList.add('actionButton')}
 for(const id of ['btRun','virtualSimRun','masterSave','menuSave','btApply','qualityFileButton','refresh','refreshHistorical','refreshJP','connect'])$(id)?.classList.add('actionPrimary');
 // Preserve existing guards and disabled state; clear stale feedback on a new permitted click.
