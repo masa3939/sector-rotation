@@ -19,7 +19,7 @@
  .bt>label{display:block;margin:14px 0 5px;font-weight:600}.bt select,.bt input:not([type=checkbox]){background:var(--btn);color:var(--fg);border:1px solid var(--border2);border-radius:8px;padding:8px;font:inherit;min-width:0}.bt select{width:100%}.btDates{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}.btChoices{display:flex;flex-wrap:wrap;gap:8px}#btSectors label{white-space:nowrap}.btChoices label{border:1px solid var(--border2);border-radius:7px;padding:6px;font-size:12px}.btScroll{overflow-x:auto}.bt table{border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap}.bt td,.bt th{padding:7px 4px;text-align:right;border-bottom:1px solid var(--border2)}.bt details{margin:12px 0}.bt summary{cursor:pointer}.bt #btHistory button{display:block;width:100%;margin:5px 0;text-align:left} .btResultPanel{margin-top:18px;padding:12px;background:var(--bg);border:1px solid var(--border2);border-radius:12px}.btResultPanel h3{margin:0 0 8px}.btOutputPanel{margin:12px 0 16px}.btOutputPanel details{margin-top:10px}.btResultPanel:has(#btResult:empty){display:none}.bt #btSelectMsg{margin:4px 0;font-size:12px}.bt #btTemplates{font-size:16px}.bt #btExportMsg{display:block;overflow-wrap:anywhere}.mapExportHead{display:flex;align-items:center;justify-content:space-between;gap:8px}.mapCamera{flex:none;width:36px;height:36px;padding:7px;display:grid;place-items:center}.mapCamera svg{width:22px;height:22px}.mapExportHead .oppSubtitle{flex:1;min-width:0}#mapExportDialog{max-width:min(92vw,560px);background:var(--card);color:var(--fg);border:1px solid var(--border2);border-radius:14px;padding:12px}#mapExportDialog img{display:block;width:100%;max-height:65vh;object-fit:contain}#mapExportDialog nav{display:flex;gap:8px;flex-wrap:wrap}.simhold[hidden]{display:none!important}.simhold select{background:var(--btn);color:var(--fg);border:1px solid var(--border2);border-radius:8px;padding:8px;font:inherit}.simChartWrap input[type=checkbox]{width:auto!important;flex:none!important}.simbox #simCameraBox .mapCamera{width:36px;height:36px;margin:0 0 0 auto;padding:7px;display:grid;place-items:center}.simBatchResult+.simBatchResult{border-top:2px solid var(--border2);margin-top:24px;padding-top:16px}.qsOverview>summary{padding-bottom:4px}/* Menu accent is inherited only by the corresponding menu. */
 #analysispage>section.analysisblock:not(.collapsed){box-shadow:inset 0 0 0 1px var(--menu-accent,var(--border2))}
 #analysispage>section.analysisblock:not(.collapsed)>h2.sectionheading{box-shadow:inset 0 -1px var(--menu-accent,var(--sectionrule))}
-.analysisblock .rankitem:has(.stockpanel),.analysisblock .stockdetail,.analysisblock #oppDetail,.analysisblock #oppRank .oppItem.on,.analysisblock .btResultPanel,.analysisblock .qsStrategy,.analysisblock .signalFrame,.analysisblock #blockbody7 details[open]{border-color:var(--menu-accent,var(--border2))!important}
+.analysisblock .rankitem:has(.stockpanel),.analysisblock .stockdetail,.analysisblock #oppDetail,.analysisblock #oppRank .oppItem.on,.analysisblock .btResultPanel,.analysisblock #blockbody7 details[open]{border-color:var(--menu-accent,var(--border2))!important}
 .analysisblock progress,.menuPreview progress{accent-color:var(--menu-accent)!important}
 .analysisblock progress::-webkit-progress-value,.menuPreview progress::-webkit-progress-value{background:var(--menu-accent)}
 .analysisblock progress::-moz-progress-bar{background:var(--menu-accent)}
@@ -34,3 +34,17 @@
 .menuPalette button{width:32px;height:32px;min-height:32px;border-radius:50%;padding:0;margin:auto;color:#151515;font-weight:bold;border:1px solid #777}
 .menuPreview{border:1px solid var(--menu-accent);border-radius:8px;padding:8px;font-size:12px}
 .menuPreview progress{display:block;width:100%;margin-top:6px}
+/* Shared button roles. Existing layout, semantic colors and market pills stay intact. */
+button.actionButton{position:relative;border-radius:8px;font-weight:500;--action-color:var(--menu-accent,var(--fg))}
+button.actionPrimary{background:var(--sel)!important;color:var(--fg)!important;border-color:var(--muted);font-weight:600}
+button.actionButton:active:not(:disabled){filter:brightness(.82)}
+button.actionButton[data-action-state]{color:transparent!important;border-color:var(--action-color)!important}
+button.actionButton[data-action-state=error]{--action-color:#e05b60}
+button.actionButton[data-action-state]::after{content:attr(data-action-label);position:absolute;inset:0;display:grid;place-items:center;color:var(--action-color);font-size:clamp(10px,3vw,14px);pointer-events:none;white-space:nowrap}
+button.actionButton:disabled:not([data-action-state]){opacity:.55}
+button:is([data-p],[data-rw],[data-h]){border-radius:8px;font-weight:500}
+button:is([data-p],[data-rw],[data-h]).on{border-color:var(--fg);color:var(--fg);font-weight:600}
+button:is([data-t],[data-rt]){border-radius:8px}
+button:is([data-t],[data-rt]).on{border-color:var(--fg)}
+button:is(.mapCamera,.gear){border-radius:8px}
+button[data-step]{border-radius:8px}
