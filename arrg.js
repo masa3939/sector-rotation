@@ -1,38 +1,7 @@
+function rHistory(s,ds,weeks=6){return engineRHistory(s,ds,weeks,data)}
+function evaluateSectorStars(s,ds){return engineSectorStars(s,ds,data,dailyData())}
+function evaluateSectorBearish(s,ds){return engineSectorBearish(s,ds,data,dailyData())}
 let rWeeks=6,rZoom=false,rHistoryOpen=false;function rScale(values,zoom){let a=values.filter(Number.isFinite).sort((a,b)=>a-b);if(!a.length)return .575;let i=(a.length-1)*.9,j=Math.floor(i),q=a[j]+(a[Math.min(j+1,a.length-1)]-a[j])*(i-j);return Math.max(.5,zoom?q:a.at(-1))*(zoom?1:1.15)}
-function rHistory(s,ds,weeks=6){const ratio=i=>{let d=ds[i],v=data[s[0]]?.[d],b=data.SPY[d];return v>0&&b>0?v/b:NaN};return Array.from({length:weeks+1},(_,j)=>{let i=ds.length-1-(weeks-j)*5,x=100*(ratio(i)/ratio(i-20)-1),y=x-100*(ratio(i-5)/ratio(i-25)-1);return Number.isFinite(x)&&Number.isFinite(y)?{x,y,d:ds[i]}:null})}
-function rMove(u,v){if(!u||!v)return null;let dx=v.x-u.x,dy=v.y-u.y;return {dx,dy,m:Math.hypot(dx,dy),angle:Math.atan2(-dy,dx)*180/Math.PI}}
-function rRank(m){if(!m)return 5;if(m.m<.00001)return 2;if(m.dx>=0&&m.dy>=0)return 0;if(m.dx<=0&&m.dy<=0)return 4;return m.dx>0?1:3}
-// === セクター星評価ルール v2：変更はこのブロックに集約 ===
-const STAR_RULES = Object.freeze({weeks:2, tradingDays:21});
-function evaluateSectorStars(sector, ds){
- const history=rHistory(sector,ds,STAR_RULES.weeks), latest=history.at(-1);
- const moves=history.slice(1).map((v,i)=>rMove(history[i],v));
- const window=ds.slice(-(STAR_RULES.tradingDays+1));
- const absolute=raw(sector[0],window).at(-1), benchmark=raw('SPY',window).at(-1);
- const checks=[
-  {label:'改善中または先導（モメンタム0以上・必須）', pass:latest?latest.y>=0:null},
-  {label:`直近${STAR_RULES.weeks}週連続で右上（↗）`,pass:moves.every(Boolean)?moves.every(m=>rRank(m)===0):null},
-  {label:'1M絶対騰落率・対S&P500ともにプラス',pass:window.length===STAR_RULES.tradingDays+1&&Number.isFinite(absolute)&&Number.isFinite(benchmark)?absolute>0&&absolute-benchmark>0:null}
- ];
- // 必須条件：モメンタムが負またはデータ不足なら星なし。
- return {checks,score:checks[0].pass===true?checks.filter(c=>c.pass===true).length:0};
-}
-// === 星評価ルールここまで ===
-// === 弱気評価ルール v1：強気とは独立して変更可能 ===
-const BEAR_RULES = Object.freeze({weeks:2,tradingDays:21});
-function evaluateSectorBearish(sector,ds){
- const history=rHistory(sector,ds,BEAR_RULES.weeks),latest=history.at(-1);
- const moves=history.slice(1).map((v,i)=>rMove(history[i],v));
- const window=ds.slice(-(BEAR_RULES.tradingDays+1));
- const absolute=raw(sector[0],window).at(-1),benchmark=raw('SPY',window).at(-1);
- const checks=[
-  {label:'弱体化または出遅れ（モメンタム0未満・必須）',pass:latest?latest.y<0:null},
-  {label:`直近${BEAR_RULES.weeks}週連続で左下（↙）`,pass:moves.every(Boolean)?moves.every(m=>rRank(m)===4):null},
-  {label:'1M絶対騰落率・対S&P500ともにマイナス',pass:window.length===BEAR_RULES.tradingDays+1&&Number.isFinite(absolute)&&Number.isFinite(benchmark)?absolute<0&&absolute-benchmark<0:null}
- ];
- return {checks,score:checks[0].pass===true?checks.filter(c=>c.pass===true).length:0};
-}
-// === 弱気評価ルールここまで ===
 function starMarkup(s,ds){const bull=evaluateSectorStars(s,ds),bear=evaluateSectorBearish(s,ds);const weak=!bull.score&&bear.score>0,e=weak?bear:bull;return e.score?`<span class="sectorstars${weak?' bearish':''}" data-star="${s[0]}" aria-label="${weak?'弱気':'強気'}${e.score} 評価理由">${(weak?'◆':'★').repeat(e.score)}</span>`:'';}
 function showStarReason(id){const s=S.find(s=>s[0]===id);if(!s)return;const ds=Object.keys(data.SPY).sort(),bull=evaluateSectorStars(s,ds),bear=evaluateSectorBearish(s,ds),weak=!bull.score&&bear.score>0,e=weak?bear:bull;$('starreason').textContent=`${s[1]} (${id})　${weak?'弱気':'強気'} ${e.score}/3`+'\n'+e.checks.map(c=>(c.pass===null?'— データ不足：':c.pass?'✓ ':'× ')+c.label).join('\n');$('stardialog').showModal();}
 const historyColors=['#00b000','#80d980','#969ba3','#ff9994','#ff3028'];
