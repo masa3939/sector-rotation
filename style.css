@@ -7,8 +7,8 @@ html[data-theme="graphite"]{--sectionhead:#41454e;--sectionnum:#c7cbd3;--section
 html[data-theme="light"]{--sectionhead:#c5d0df;--sectionnum:#526176;--sectionrule:#a5b1c0}
 html[data-theme="lightblue"]{--sectionhead:#b9d4ec;--sectionnum:#48647e;--sectionrule:#9bbbd8}
 html[data-theme="lightpink"]{--sectionhead:#e3bcd1;--sectionnum:#79556b;--sectionrule:#c9a0b7}
-#analysispage>section.analysisblock{margin:18px 0;padding-top:0}
-#analysispage>section.analysisblock>h2.sectionheading{display:flex;align-items:center;gap:11px;margin:0 -14px 16px;padding:12px 14px;background:var(--sectionhead);border-radius:16px 16px 0 0;border-bottom:1px solid var(--sectionrule);line-height:1.25;font-size:var(--fs-heading)}
+:is(#analysispage,#settingspage)>section.analysisblock{margin:18px 0;padding-top:0}
+:is(#analysispage,#settingspage)>section.analysisblock>h2.sectionheading{display:flex;align-items:center;gap:11px;margin:0 -14px 16px;padding:12px 14px;background:var(--sectionhead);border-radius:16px 16px 0 0;border-bottom:1px solid var(--sectionrule);line-height:1.25;font-size:var(--fs-heading)}
 .sectionheading .sectionmark{width:28px;height:28px;flex:none}
 .sectionheading .sectionname{min-width:0}
 html[data-theme="lightgreen"]{--bg:#e5f2e8;--card:#f8fcf8;--btn:#e0eee3;--sel:#b9dfc2;--stocksel:#d2ead7;--bar:#cde4d2;--border:#c5ddca;--border2:#9dbfa5;--fg:#203d2b;--muted:#506e59;--axis:#56755e;--grid:#91ad98;--green:#00865e;--red:#c43838;--spy:#485569;--blue:#28734b;--accent:#28734b;--notice:#805500;--q1:#dce9fa;--q2:#d9f0e5;--q3:#f5dce3;--q4:#f6ebd2;color-scheme:light;--sectionhead:#b8d8c0;--sectionnum:#42684b;--sectionrule:#9dbfa5}
@@ -30,12 +30,12 @@ html[data-theme="lightblue"]{--mark-yellow:#a37b12}
 html[data-theme="lightgreen"]{--mark-yellow:#a37b12}
 html[data-theme="lightorange"]{--mark-yellow:#a37b12}
 
-#analysispage>section.analysisblock>h2.sectionheading{padding:0;display:block}
+:is(#analysispage,#settingspage)>section.analysisblock>h2.sectionheading{padding:0;display:block}
 .sectiontoggle{display:flex;align-items:center;gap:11px;width:100%;padding:12px 14px;background:transparent;border:0;border-radius:16px 16px 0 0;font:inherit;font-weight:inherit;text-align:left;color:inherit}
 .sectiontoggle .sectionchevron{width:20px;height:20px;flex:none;margin-left:auto}
 .sectiontoggle[aria-expanded="false"] .sectionchevron{transform:rotate(180deg)}
-#analysispage>section.analysisblock.collapsed{padding-bottom:0}
-#analysispage>section.analysisblock.collapsed>h2.sectionheading{margin-bottom:0;border-bottom:0;border-radius:16px}
+:is(#analysispage,#settingspage)>section.analysisblock.collapsed{padding-bottom:0}
+:is(#analysispage,#settingspage)>section.analysisblock.collapsed>h2.sectionheading{margin-bottom:0;border-bottom:0;border-radius:16px}
 .collapsed .sectiontoggle{border-radius:16px}
 .sectiontoggle:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 #analysispage>.meta{margin:18px 0 8px;border-top:1px solid var(--border);padding-top:8px}
