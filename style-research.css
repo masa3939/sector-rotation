@@ -50,3 +50,24 @@ html[data-theme^="light"] #blockbody5,html[data-theme^="light"] #rank{--oppGreen
 :root{--sim-rank-1:#649bd9;--sim-rank-2:#d5b45c;--sim-rank-3:#48b78e}html[data-theme^="light"]{--sim-rank-1:#28628e;--sim-rank-2:#856719;--sim-rank-3:#286443}.simRankChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.simRankChoices>div{min-width:0}.simRankChoices select{width:100%;min-width:0;padding:6px 2px}.simCompareLegend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:var(--fs-caption)}
 
 .simbox .rasrCondition.simRankRow{grid-template-columns:minmax(0,1fr);gap:6px}.simbox .simRankChoices{gap:8px}.simbox .simhold .simRankChoices select{padding:4px 6px;width:100%;font-size:16px}.simbox #virtualSimCost{text-align:right;text-align-last:right}
+
+/* 005/006: signal cards, independent of theme */
+#blockbody6 .signalGroup{display:block;margin:12px 0 8px;color:var(--muted)}
+#blockbody6 .signalItem{--trade:#327db8;position:relative;overflow:hidden;background:#fff;color:#111;border:1px solid #000;border-radius:14px;padding:12px 12px 12px 16px;margin:8px 0;min-width:0;box-sizing:border-box;color-scheme:light}
+#blockbody6 .signalItem.buy{--trade:#c84949}
+#blockbody6 .signalItem:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--trade)}
+#blockbody6 .signalItem small{color:#555}
+#blockbody6 .signalMeta{display:flex;justify-content:space-between;gap:5px;font-size:var(--fs-caption);color:#555;margin-bottom:6px}
+#blockbody6 .signalItem .signalName{font-size:17px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;gap:8px}
+#blockbody6 .signalItem .signalMark{background:var(--trade);width:28px;height:34px;flex-basis:28px;border-radius:6px;font-size:20px}
+#blockbody6 .signalPriceRow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:10px 0;color:#555;font-variant-numeric:tabular-nums}
+#blockbody6 .signalPriceRow>b{color:var(--trade);font-size:21px;white-space:nowrap}
+#blockbody6 .signalItem hr{border:0;border-top:1px solid #ddd;margin:12px 0}
+#blockbody6 .signalItem .vsline{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:10px;color:#111}
+#blockbody6 .signalItem .vsline>small{color:#111;font-size:var(--fs-body)}
+#blockbody6 .signalItem .vsline:last-child>span{color:var(--trade);font-weight:700;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+#blockbody6 .signalItem .signalQty{gap:3px}
+#blockbody6 .signalItem .signalQty button{background:#fff;color:#555;border:1px solid #ccc;border-radius:20px;width:34px;min-height:30px;padding:2px}
+#blockbody6 .signalItem .signalQty input{background:#fff;color:#111;border:0;width:48px;text-align:right;padding:2px;font-variant-numeric:tabular-nums}
+#blockbody6 .signalArrow:before,#blockbody6 .signalArrow:after{display:none}
+#blockbody6 .signalArrow svg{width:24px;height:24px}
