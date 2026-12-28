@@ -48,3 +48,5 @@ html[data-theme^="light"] #blockbody5,html[data-theme^="light"] #rank{--oppGreen
 .simbox .simcontrols #virtualSimRun{font-size:var(--fs-body)}
 
 :root{--sim-rank-1:#649bd9;--sim-rank-2:#d5b45c;--sim-rank-3:#48b78e}html[data-theme^="light"]{--sim-rank-1:#28628e;--sim-rank-2:#856719;--sim-rank-3:#286443}.simRankChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.simRankChoices>div{min-width:0}.simRankChoices select{width:100%;min-width:0;padding:6px 2px}.simCompareLegend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:var(--fs-caption)}
+
+.simbox .rasrCondition.simRankRow{grid-template-columns:minmax(0,1fr);gap:6px}.simbox .simRankChoices{gap:8px}.simbox .simhold .simRankChoices select{padding:4px 6px;width:100%;font-size:16px}.simbox #virtualSimCost{text-align:right;text-align-last:right}
