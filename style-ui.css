@@ -75,7 +75,13 @@ button[data-step]{border-radius:8px}
 #settings .returnmark,#settings[aria-expanded=true] svg:not(.returnmark){display:none}
 #settings[aria-expanded=true] .returnmark{display:block}
 
-/* Symmetric filled settings gear; keep the common rotation transition. */
-#settingspage .sectionheading .settingsmark{width:28px;height:28px;min-width:28px;aspect-ratio:1;flex:none;transform-box:view-box;transform-origin:50% 50%;color:#fff}
-html:is([data-theme="light"],[data-theme="lightpink"],[data-theme="lightblue"],[data-theme="lightgreen"],[data-theme="lightorange"]) #settingspage .sectionheading .settingsmark{color:#000}
-#settingspage .settingsmark path{fill:currentColor;stroke:none;fill-rule:evenodd}
+/* Shared filled gear, independent of menu accent and navigation label. */
+:root{--settings-gear:#d5b45c}
+html[data-theme="light"]{--settings-gear:#526b89}
+html[data-theme="lightpink"]{--settings-gear:#a04473}
+html[data-theme="lightblue"]{--settings-gear:#28628e}
+html[data-theme="lightgreen"]{--settings-gear:#286443}
+html[data-theme="lightorange"]{--settings-gear:#a65b20}
+#settingspage .sectionheading .settingsmark{width:28px;height:28px;min-width:28px;aspect-ratio:1;flex:none;transform-box:view-box;transform-origin:50% 50%;color:var(--settings-gear)}
+#settings .settingsmark{color:var(--settings-gear);aspect-ratio:1}
+.settingsmark use{fill:currentColor;stroke:none;fill-rule:evenodd}
