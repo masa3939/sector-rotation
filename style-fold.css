@@ -27,3 +27,6 @@ button.actionButton[data-action-state]{color:transparent!important;}
 #rank .rankitem>.rank[aria-expanded]{position:relative;}
 #rank .rankitem>.rank[aria-expanded]::after{content:"";position:absolute;right:8px;bottom:8px;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);}
 #rank .rankitem>.rank[aria-expanded=true]::after{transform:rotate(225deg);}
+
+#rank .rankitem>.rank[aria-expanded]::after{display:none}
+.dataTabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}.dataTabs button{font-size:12px!important;white-space:normal!important}.dataSpec{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#backupOptions label{display:block;margin:8px 0}
