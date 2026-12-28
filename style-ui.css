@@ -74,3 +74,8 @@ button[data-step]{border-radius:8px}
 .settingsblock details[open]{border-color:var(--menu-accent)}
 #settings .returnmark,#settings[aria-expanded=true] svg:not(.returnmark){display:none}
 #settings[aria-expanded=true] .returnmark{display:block}
+
+/* Symmetric filled settings gear; keep the common rotation transition. */
+#settingspage .sectionheading .settingsmark{width:28px;height:28px;min-width:28px;aspect-ratio:1;flex:none;transform-box:view-box;transform-origin:50% 50%;color:#fff}
+html:is([data-theme="light"],[data-theme="lightpink"],[data-theme="lightblue"],[data-theme="lightgreen"],[data-theme="lightorange"]) #settingspage .sectionheading .settingsmark{color:#000}
+#settingspage .settingsmark path{fill:currentColor;stroke:none;fill-rule:evenodd}
