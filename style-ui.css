@@ -59,3 +59,10 @@ button[data-step]{border-radius:8px}
 #settingspage .snapshot-dates input[type=date]{box-sizing:border-box;width:100%;min-width:0;margin:0;padding:7px 4px;font-size:12px}
 #settingspage .snapshot-dates>span{padding-bottom:8px}
 #snapshotSpan[hidden]{display:none}
+
+/* iOS date inputs: constrain intrinsic native control width. */
+#settingspage .snapshot-dates{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);width:100%;max-width:100%;gap:4px}
+#settingspage .snapshot-dates label{width:100%;overflow:hidden}
+#settingspage .snapshot-dates input[type=date]{display:block;appearance:none;-webkit-appearance:none;max-width:100%;width:100%;min-width:0;text-align:center}
+#settingspage .snapshot-dates input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:center;margin:0}
+#settingspage .snapshot-dates>span{text-align:center}
