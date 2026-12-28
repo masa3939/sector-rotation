@@ -110,3 +110,15 @@ html[data-theme^=light] #blockbody6 .signalArrow{color:#333}
 html[data-theme^=light] #blockbody6 .signalArrow svg{opacity:.25}
 #blockbody6 .signalArrow+.signalGroup{position:relative;margin:-24px 0 0;line-height:20px;pointer-events:none}
 #blockbody6 #signalTargets>.signalItem:first-child{margin-top:4px}
+
+/* 010–014: presentation only */
+#blockbody6 .signalItem .signalMark{width:32px;height:32px;flex:0 0 32px;aspect-ratio:1;padding:0}
+#blockbody6 .signalMeta b{white-space:nowrap}
+#blockbody6 .signalRankLabel{font-weight:400;font-size:0.9em}
+#blockbody6 .signalTrigger .signalAmounts{color:var(--muted);border-color:var(--border2)}
+#blockbody6 .signalTrigger .signalAmounts .vsline:first-child{color:inherit}
+#blockbody6 .simbox #virtualSimStart,#blockbody6 .simbox #virtualSimStart::-webkit-date-and-time-value{text-align:center}
+#blockbody6 .simbox #virtualSimStart::-webkit-datetime-edit{text-align:center}
+html[data-theme^="light"] #virtualSimProgress{accent-color:var(--accent)!important}
+html[data-theme^="light"] #virtualSimProgress::-webkit-progress-value{background:var(--accent)}
+html[data-theme^="light"] #virtualSimProgress::-moz-progress-bar{background:var(--accent)}
