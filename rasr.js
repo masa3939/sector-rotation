@@ -9,7 +9,7 @@ function jpRASR(ctx,start,hold,rank,cost,gap,capital){
  if(!Number.isSafeInteger(capital)||capital<1)throw Error('投入資金は正の整数円で指定してください。');
  if(rank||gap!==null)hold=1;
  if(!Number.isInteger(hold)||hold<1||hold>1260||!Number.isFinite(cost)||cost<0||cost>1)throw Error('売買条件不正');
- const rules=qualityRules('JP'), rows=new Map(), dates=new Set(), lines=jpRecord.rawCSV.trim().split(/\r?\n/), h=lines.shift().split(','), ix=Object.fromEntries(h.map((x,i)=>[x,i]));
+ const rules=qualityRules('JP'), rows=new Map(), dates=new Set(), lines=jpCombinedRaw().trim().split(/\r?\n/), h=lines.shift().split(','), ix=Object.fromEntries(h.map((x,i)=>[x,i]));
  for(const l of lines){let a=l.split(','),d=a[ix.date],t=a[ix.symbol];if(qualityClosed('JP',d))continue;dates.add(d);let r={};for(let f of ['open','close','volume']){let v=Number(a[ix[f]]),x=rules.get(t+' '+d+' '+f);if(x&&!qualityMatch(v,x))throw Error('補正前価格不一致 '+t+' '+d);r[f]=qualityValue(v,x)}rows.set(t+' '+d,r)}
  const jpHistory=jpMarketHistory(dates,rows),jpRankingCache=new Map();let ji=-1;
  let ds=[...dates].sort().filter(d=>d>=start&&d<=virtualDate(ctx.ds.at(-1),1));if(!ds.length)throw Error('共通検証期間なし');
