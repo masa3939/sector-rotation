@@ -15,7 +15,7 @@ html[data-theme=lightgreen]{--tab-selected:#286443;}
 html[data-theme=lightorange]{--tab-selected:#a65b20;}
 #rank .miniarrg{outline:1px solid var(--muted);outline-offset:-1px;}
 html[data-theme^=light] #rank .rankitem>.stockpanel{background:var(--card);}
-#rank .stockpanelhead small,#rank .stockPeriod{display:block;line-height:1.5;font-size:12px;min-height:18px;}
+#rank .stockpanelhead small,#rank .stockPeriod{display:block;line-height:1.5;font-size:var(--fs-caption);min-height:18px;}
 #rank .stockPeriod{margin:0 0 6px;}
 #rank .stockpanel .market-tabs.mastermarkets button{flex:0 1 135px;min-width:0;white-space:nowrap;}
 
