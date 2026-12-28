@@ -94,3 +94,19 @@ input[type=text]:not([inputmode=numeric]):not([inputmode=decimal]),input:not([ty
 #blockbody6 .signalArrow{height:78px;margin:-12px 0 -10px;position:relative;z-index:1;pointer-events:none;color:#fff}
 #blockbody6 .signalArrow svg{width:74px;height:104px;opacity:.25;overflow:visible}
 html[data-theme^=light] #blockbody6 .signalArrow{color:#333}
+
+/* 008: simulator presentation only; retain native date picker and existing values */
+#blockbody6 .simbox .rasrCondition:not(.simRankRow){grid-template-columns:minmax(0,1fr) minmax(0,136px);gap:6px}
+#blockbody6 .simbox .rasrCondition input,#blockbody6 .simbox .rasrCondition select{box-sizing:border-box;height:32px;min-height:32px;max-height:32px;width:100%;margin:0;padding:3px 6px;font-size:16px;line-height:24px}
+#blockbody6 .simbox #virtualSimStart{appearance:none;-webkit-appearance:none;text-align:left;display:block;min-width:0}
+#blockbody6 .simbox #virtualSimStart::-webkit-date-and-time-value{text-align:left;margin:0;min-height:0;line-height:24px}
+#blockbody6 .simbox #virtualSimStart::-webkit-datetime-edit{padding:0;line-height:24px}
+#blockbody6 .simbox #simCapital,#blockbody6 .simbox .rasrCondition select{text-align:right;text-align-last:right;font-variant-numeric:tabular-nums}
+#blockbody6 .simbox .simRankChoices{grid-template-columns:repeat(3,minmax(0,86px));justify-content:space-between;gap:6px}
+#blockbody6 .simbox .simRankChoices select{font-size:14px;padding:3px 2px}
+/* 009: fixed arrow size, compact connector; heading shares connector row */
+#blockbody6 .signalArrow{height:54px;margin:0;position:relative;display:block;color:#fff}
+#blockbody6 .signalArrow svg{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:44px;height:62px;opacity:.85;overflow:visible}
+html[data-theme^=light] #blockbody6 .signalArrow svg{opacity:.25}
+#blockbody6 .signalArrow+.signalGroup{position:relative;margin:-24px 0 0;line-height:20px;pointer-events:none}
+#blockbody6 #signalTargets>.signalItem:first-child{margin-top:4px}
