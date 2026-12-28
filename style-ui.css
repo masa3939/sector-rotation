@@ -85,3 +85,7 @@ html[data-theme="lightorange"]{--settings-gear:#a65b20}
 #settingspage .sectionheading .settingsmark{width:28px;height:28px;min-width:28px;aspect-ratio:1;flex:none;transform-box:view-box;transform-origin:50% 50%;color:var(--settings-gear)}
 #settings .settingsmark{color:var(--settings-gear);aspect-ratio:1}
 .settingsmark use{fill:currentColor;stroke:none;fill-rule:evenodd}
+
+/* Dark settings themes: white gear and expanded frame only. */
+html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]){--settings-gear:#ffffff}
+html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #settingspage .settingsblock{--menu-accent:#ffffff}
