@@ -33,4 +33,4 @@ try{
   q.onerror=()=>startupFinish(Error('端末保存を利用できません'));
   q.onblocked=()=>{$('startupStatus').textContent='端末保存の接続待ちです。他の画面を閉じてください。'};
 }catch(e){startupFinish(e)}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./service-worker.js?v=1515',{updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./service-worker.js?v='+APP_VERSION,{updateViaCache:'none'}).catch(()=>{});

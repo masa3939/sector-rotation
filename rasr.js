@@ -4,9 +4,10 @@ function simulateVirtual(ctx,start,hold=1,rank=0,cost=0,gap=null,capital=10000){
 function jpRASR(ctx,start,hold,rank,cost,gap,capital){
  if(!jpRecord?.rawCSV)throw Error('日本株Historical DBを更新してください。');
  const prepare=()=>{
+ if(ctx.jpBatch&&ctx.jpBatchPrepared)return ctx.jpBatchPrepared;
  const rules=qualityRules('JP'), rows=new Map(), dates=new Set(), lines=jpCombinedRaw().trim().split(/\r?\n/), h=lines.shift().split(','), ix=Object.fromEntries(h.map((x,i)=>[x,i]));
  for(const l of lines){let a=l.split(','),d=a[ix.date],t=a[ix.symbol];if(qualityClosed('JP',d))continue;dates.add(d);let r={};for(let f of ['open','close','volume']){let v=Number(a[ix[f]]),x=rules.get(t+' '+d+' '+f);if(x&&!qualityMatch(v,x))throw Error('補正前価格不一致 '+t+' '+d);r[f]=qualityValue(v,x)}rows.set(t+' '+d,r)}
- return {rows,dates};};
+ return ctx.jpBatch?(ctx.jpBatchPrepared={rows,dates}):{rows,dates};};
  const ticker=(k,d)=>{if(k==='SPY')return '1306';let y=+d.slice(0,4)-(d.slice(5,7)<'03'?1:0),t=masterState.overrides.JP?.[y]?.[k]||masterState.top1.JP?.[y]?.[k];if(!t)throw Error('日本株代表銘柄不足 '+d+' '+k);return t};
  return engineSimulateJP(ctx,start,hold,rank,cost,gap,capital,prepare,ticker);
 }

@@ -10,7 +10,7 @@ function engineSimulateJP(ctx,start,hold,rank,cost,gap,capital,prepare,ticker){
  if(rank||gap!==null)hold=1;
  if(!Number.isInteger(hold)||hold<1||hold>1260||!Number.isFinite(cost)||cost<0||cost>1)throw Error('売買条件不正');
  const {rows,dates}=prepare();
- const jpHistory=jpMarketHistory(dates,rows),jpRankingCache=new Map();let ji=-1;
+ const jpHistory=jpMarketHistory(dates,rows),jpPurchase=ctx.jpBatch?(ctx.jpBatchPurchase||(ctx.jpBatchPurchase=engineK72JP(ctx,rows,dates,jpHistory,new Map()))):engineK72JP(ctx,rows,dates,jpHistory,new Map());let ji=-1;
  let ds=[...dates].sort().filter(d=>d>=start&&d<=virtualDate(ctx.ds.at(-1),1));if(!ds.length)throw Error('共通検証期間なし');
  let sleeves=[], bench={cash:0,lots:[]}, paid=0, totalFees=0,spyFees=0,turnover=0,changes=0,path=[],active=new Map(),closed=[],skipped=[],lastClose=new Map(),previousState=null,ui=-1,prev=[0,0],idx=[1,1],peak=[1,1],dd=[0,0],returns=[[],[]],rate=cost/200;
  const row=(t,d)=>rows.get(t+' '+d);
@@ -19,7 +19,7 @@ function engineSimulateJP(ctx,start,hold,rank,cost,gap,capital,prepare,ticker){
  const value=(s,d,close)=>s.cash+s.lots.reduce((v,r)=>v+r.units*(close?mark(r.t,d):row(r.t,d).open),0);
  function rebalance(s,target,d){let amount=value(s,d,false),desired=new Map(),count=target.length;for(let k of target){let t=ticker(k,d);desired.set(t,{k,t,units:Math.floor(amount/count/row(t,d).open)})}let fees=0,gross=0;for(let r of s.lots){let n=Math.max(0,r.units-(desired.get(r.t)?.units||0)),v=n*row(r.t,d).open;s.cash+=v*(1-rate);fees+=v*rate;gross+=v;r.units-=n}let old=new Map(s.lots.map(r=>[r.t,r.units]));let lots=[];for(let r of desired.values()){let p=row(r.t,d).open,n=old.get(r.t)||0,buy=Math.min(Math.max(0,r.units-n),Math.max(0,Math.floor(s.cash/(p*(1+rate))))),v=buy*p;s.cash-=v*(1+rate);fees+=v*rate;gross+=v;if(n+buy)lots.push({...r,units:n+buy})}s.lots=lots;return {fees,gross}}
  function record(t,j,i,open){let a=row(t,ds[j])?.open,b=open?mark(t,ds[i]):row(t,ds[i])?.open,ba=row('1306',ds[j])?.open,bb=open?mark('1306',ds[i]):row('1306',ds[i])?.open;let ret=100*(b/a-1);return {k:t,start:ds[j],end:ds[i],days:i-j,ret,ex:ret-100*(bb/ba-1),open}}
- for(let i=0;i<ds.length;i++){let d=ds[i];while(ui+1<ctx.ds.length&&ctx.ds[ui+1]<d)ui++;while(ji+1<jpHistory.length&&jpHistory[ji+1].date<d)ji++;const env=jpHistory[ji];if(!env)throw Error('TOPIX市場環境判定履歴不足 '+d);let signal=jpMarketSignal(ctx,ui,env,jpRankingCache);if(!signal)throw Error('米国セクター判断履歴不足 '+d);let slot=i%hold,flow=i<hold?capital:0,s=sleeves[slot]||(sleeves[slot]={cash:0,lots:[]});s.cash+=flow;bench.cash+=flow;paid+=flow;let target=signal.rows.map(r=>r.k);if(rank&&s.lots.length&&target[0]!=='SPY'){let keep=s.lots.filter(r=>r.k!=='SPY'&&signal.ranking.some((x,j)=>x.k===r.k&&j+1<=rank)).sort((a,b)=>signal.ranking.findIndex(x=>x.k===a.k)-signal.ranking.findIndex(x=>x.k===b.k)).slice(0,target.length).map(r=>r.k);target=keep.concat(target.filter(k=>!keep.includes(k))).slice(0,target.length)}else if(gap!==null)target=virtualGapTarget(signal,s.lots,previousState,gap);
+ for(let i=0;i<ds.length;i++){let d=ds[i];while(ui+1<ctx.ds.length&&ctx.ds[ui+1]<d)ui++;while(ji+1<jpHistory.length&&jpHistory[ji+1].date<d)ji++;const env=jpHistory[ji];if(!env)throw Error('TOPIX市場環境判定履歴不足 '+d);let signal=jpPurchase(ui,env,d);if(!signal)throw Error('米国セクター判断履歴不足 '+d);let slot=i%hold,flow=i<hold?capital:0,s=sleeves[slot]||(sleeves[slot]={cash:0,lots:[]});s.cash+=flow;bench.cash+=flow;paid+=flow;let target=signal.rows.map(r=>r.k);if(rank&&s.lots.length&&target[0]!=='SPY'){let keep=s.lots.filter(r=>r.k!=='SPY'&&signal.ranking.some((x,j)=>x.k===r.k&&j+1<=rank)).sort((a,b)=>signal.ranking.findIndex(x=>x.k===a.k)-signal.ranking.findIndex(x=>x.k===b.k)).slice(0,target.length).map(r=>r.k);target=keep.concat(target.filter(k=>!keep.includes(k))).slice(0,target.length)}else if(gap!==null)target=virtualGapTarget(signal,s.lots,previousState,gap);
  let needed=[...s.lots.map(r=>r.t),...target.map(k=>ticker(k,d)),'1306'];if(needed.every(t=>tradable(t,d))){let r=rebalance(s,target,d);totalFees+=r.fees;turnover+=r.gross;let p=row('1306',d).open,n=Math.floor(bench.cash/(p*(1+rate))),v=n*p;bench.cash-=v*(1+rate);spyFees+=v*rate;if(n){if(!bench.lots.length)bench.lots.push({t:'1306',units:0});bench.lots[0].units+=n}previousState=signal.state}else skipped.push({date:d,symbols:[...new Set(needed.filter(t=>!tradable(t,d)))]});
  let now=new Set(sleeves.flatMap(s=>s.lots.map(r=>r.t))),changed=false;for(let [t,j] of active)if(!now.has(t)){closed.push(record(t,j,i,false));active.delete(t);changed=true}for(let t of now)if(!active.has(t)){active.set(t,i);changed=true}if(i&&changed)changes++;
  let vals=[sleeves.reduce((a,s)=>a+value(s,d,true),0),value(bench,d,true)];for(let j=0;j<2;j++){let r=vals[j]/(prev[j]+flow)-1;returns[j].push(r);idx[j]*=1+r;peak[j]=Math.max(peak[j],idx[j]);dd[j]=Math.min(dd[j],idx[j]/peak[j]-1);prev[j]=vals[j]}path.push({date:d,signalDate:ctx.ds[ui],marketSignalDate:env.date,marketState:env.state,strategy:vals[0],spy:vals[1],paid,cash:sleeves.reduce((a,s)=>a+s.cash,0),benchmarkCash:bench.cash});}
@@ -30,5 +30,22 @@ function virtualMonthly(p){let months=[];for(let i=0;i<p.length;i++){let v=p[i],
 
 function engineSignalTargets(sells,holdings,defensive,all,rank,count,purchaseKeys=null){let held=sells.filter(x=>holdings[x.t]>0),bad=held.some(x=>!(x.price>0)),total=held.reduce((v,x)=>v+(x.price||0)*holdings[x.t],0);let retained=defensive?[]:held.filter(x=>x.k!=='SPY'&&x.r<=rank).sort((a,b)=>a.r-b.r).slice(0,count);let targets=defensive?[all.at(-1)]:[...retained,...all.filter(x=>x.k!=='SPY'&&!retained.includes(x)).sort((a,b)=>purchaseKeys?((purchaseKeys.indexOf(a.k)<0?99:purchaseKeys.indexOf(a.k))-(purchaseKeys.indexOf(b.k)<0?99:purchaseKeys.indexOf(b.k))||a.r-b.r):a.r-b.r)].slice(0,count);let valid=!bad&&targets.every(x=>x.price>0),spent=0,qs=new Map();for(let x of targets){let q=valid?Math.max(1,Math.floor(total/count/x.price)):null;qs.set(x.t,q);if(q!==null)spent+=q*x.price}return {held,bad,total,retained,targets,valid,spent,qs};}
 
-// US purchase selection only; original ranking remains intact.
+// Purchase selection only; original ranking remains intact.
 function engineK72(ds,opens,raw){const months=new Map();return i=>{const s=raw(i);if(s?.state!=='強気相場'||!s.ranking)return s;const month=ds[i].slice(0,7);if(!months.has(month)){let start=i;while(start>0&&ds[start-1].slice(0,7)===month)start--;const sums=new Map();for(let j=Math.max(0,start-126);j+22<start;j++){const k=raw(j)?.ranking?.[0]?.k;if(!k)continue;const a=ds[j+1],b=ds[j+22],p=opens[k]?.[a],q=opens[k]?.[b],sp=opens.SPY?.[a],sq=opens.SPY?.[b];if(![p,q,sp,sq].every(v=>Number.isFinite(v)&&v>0))continue;const t=sums.get(k)||[0,0];t[0]+=q/p-sq/sp;t[1]++;sums.set(k,t)}months.set(month,new Map([...sums].map(([k,t])=>[k,t[0]/t[1]])))}const m=months.get(month),rows=s.ranking.slice(0,2).sort((a,b)=>(m.get(b.k)??0)-(m.get(a.k)??0)).slice(0,1);return {...s,rows}}}
+
+function engineK72JP(ctx,rows,dates,history,cache=new Map()){
+ const ds=ctx.ds, jd=[...dates].filter(d=>rows.get('1306 '+d)?.open>0).sort(), months=new Map();
+ const lower=(a,d)=>{let l=0,r=a.length;while(l<r){let m=(l+r)>>1;if(a[m]<d)l=m+1;else r=m}return l};
+ const hd=history.map(x=>x.date),envAt=d=>history[lower(hd,d)-1];
+ return (i,env,tradeDate)=>{let s=jpMarketSignal(ctx,i,env,cache);if(s?.state!=='強気相場'||!s.ranking)return s;
+ const month=tradeDate.slice(0,7),cut=month+'-01';
+ if(!months.has(month)){const start=lower(ds,cut), sums=new Map();
+ for(let j=Math.max(0,start-126);j+22<start;j++){
+ const a=ds[j+1],b=ds[j+22],ja=jd[lower(jd,a)],jb=jd[lower(jd,b)];if(!ja||!jb||jb>=cut)continue;
+ const historical=jpMarketSignal(ctx,j,envAt(ja),cache),k=historical?.ranking?.[0]?.k;if(!k)continue;
+ const p=ctx.opens[k]?.[a],q=ctx.opens[k]?.[b],sp=rows.get('1306 '+ja)?.open,sq=rows.get('1306 '+jb)?.open;
+ if(![p,q,sp,sq].every(v=>Number.isFinite(v)&&v>0))continue;const t=sums.get(k)||[0,0];t[0]+=q/p-sq/sp;t[1]++;sums.set(k,t);
+ }months.set(month,new Map([...sums].map(([k,t])=>[k,t[0]/t[1]])));}
+ const m=months.get(month);return {...s,rows:s.ranking.slice(0,2).sort((a,b)=>(m.get(b.k)??0)-(m.get(a.k)??0)).slice(0,1)};
+ };
+}
