@@ -128,3 +128,20 @@ html[data-theme^="light"] #virtualSimProgress::-moz-progress-bar{background:var(
 .simRankHead{display:flex;justify-content:space-between;align-items:center}.simAllLabel{display:flex;align-items:center;gap:6px}.simAllLabel input{width:auto!important;height:auto!important;accent-color:var(--sim-rank-1)}.rasrTabs.simAllTabs{display:flex;overflow-x:auto;max-width:100%;min-width:0;gap:0}.rasrTabs.simAllTabs button{flex:0 0 48px;min-width:48px}.simRankChoices select:disabled{opacity:.45}
 :root{--sim-rank-4:#ed83ad;--sim-rank-5:#e68b50;--sim-rank-6:#38c7dc;--sim-rank-7:#aa92ed;--sim-rank-8:#e66b70;--sim-rank-9:#a9c94d;--sim-rank-10:#e4e6ed;--sim-rank-11:#8998aa}html[data-theme^="light"]{--sim-rank-4:#a82e68;--sim-rank-5:#a64b13;--sim-rank-6:#007a88;--sim-rank-7:#6944aa;--sim-rank-8:#b12b30;--sim-rank-9:#587700;--sim-rank-10:#333945;--sim-rank-11:#64748b}
 #blockbody6 .simbox .rasrCondition #simAllRanks{width:16px!important;height:16px!important;min-height:16px;max-height:16px;padding:0;margin:0;flex:none;appearance:auto;-webkit-appearance:checkbox}
+/* v1.5.25 simulator result presentation */
+.simChartWrap svg{display:block;width:100%;height:auto}
+.simLegendActions{display:flex;justify-content:flex-end;gap:6px;margin:5px 0}
+.simLegendActions button,.simCompareLegend button{font-size:var(--fs-caption);padding:3px 5px;min-height:24px;width:auto;margin:0}
+.simCompareLegend{gap:3px 5px}
+.simCompareLegend button{border:0;background:transparent}
+.simCompareLegend button[aria-pressed=false]{color:var(--muted)!important;text-decoration:line-through;opacity:.65}
+.simSummary{font-variant-numeric:tabular-nums;margin:8px 0 12px}
+.simSummaryRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--border2)}
+.simSummaryRow small,.simSummaryRow strong{display:block}
+.simSummaryRow small{font-size:var(--fs-caption);text-align:left}
+.simSummaryRow strong{font-size:clamp(12px,4.1vw,18px);text-align:right;white-space:nowrap}
+.simSummaryRow .simSummaryRate{text-align:right}
+.simSummaryExcess{border:0;align-items:start}
+.simSummaryExcess>small{line-height:1.6;padding-top:2px}
+.simDetailHeading,.simDetailHeadings h4{color:var(--accent);font-size:var(--fs-subheading)}
+html[data-theme=black] .simDetailHeading,html[data-theme=black] .simDetailHeadings h4{color:#e4c65b}
