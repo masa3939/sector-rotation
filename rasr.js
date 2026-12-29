@@ -1,5 +1,5 @@
 let virtualContextCache=null;
-function virtualContext(){if(virtualContextCache?.prices===data)return virtualContextCache;let ds=Object.keys(data.SPY).sort(),series=Object.fromEntries(S.map(s=>[s[0],forecastSeries(s[0],ds)])),e50=virtualEMA(ds,data,50),e200=virtualEMA(ds,data,200),prices=data,cache=new Map();return virtualContextCache={prices,ds,series,pick:i=>{if(!cache.has(i))cache.set(i,virtualPick(ds,prices,series,e50,e200,i));return cache.get(i)}}}
+function virtualContext(){if(virtualContextCache?.prices===data&&virtualContextCache?.opens===openPrices)return virtualContextCache;let ds=Object.keys(data.SPY).sort(),series=Object.fromEntries(S.map(s=>[s[0],forecastSeries(s[0],ds)])),e50=virtualEMA(ds,data,50),e200=virtualEMA(ds,data,200),prices=data,cache=new Map();let raw=i=>{if(!cache.has(i))cache.set(i,virtualPick(ds,prices,series,e50,e200,i));return cache.get(i)};return virtualContextCache={prices,opens:openPrices,ds,series,pick:engineK72(ds,openPrices,raw)}}
 function simulateVirtual(ctx,start,hold=1,rank=0,cost=0,gap=null,capital=10000){return engineSimulateUS(ctx,start,hold,rank,cost,gap,capital,openPrices,top1Ticker)}
 function jpRASR(ctx,start,hold,rank,cost,gap,capital){
  if(!jpRecord?.rawCSV)throw Error('日本株Historical DBを更新してください。');
