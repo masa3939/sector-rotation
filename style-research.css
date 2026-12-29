@@ -145,3 +145,9 @@ html[data-theme^="light"] #virtualSimProgress::-moz-progress-bar{background:var(
 .simSummaryExcess>small{line-height:1.6;padding-top:2px}
 .simDetailHeading,.simDetailHeadings h4{color:var(--accent);font-size:var(--fs-subheading)}
 html[data-theme=black] .simDetailHeading,html[data-theme=black] .simDetailHeadings h4{color:#e4c65b}
+
+/* v1.5.26 detail heading spacing */
+.simBatchResult .simDetailHeading,.simBatchResult .simDetailHeadings h4{margin:16px 0 4px}
+.simBatchResult .simDetailHeading+.simSummary{margin-top:0}
+.simBatchResult .simSummaryRow:first-child{padding-top:0}
+.simBatchResult .simDetailHeadings h4+.vsline,.simBatchResult .simDetailHeadings h4+.simmetrics,.simBatchResult .simDetailHeadings h4+.vsnote{margin-top:0}
