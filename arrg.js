@@ -1,9 +1,5 @@
 function rHistory(s,ds,weeks=6){return engineRHistory(s,ds,weeks,data)}
-function evaluateSectorStars(s,ds){return engineSectorStars(s,ds,data,dailyData())}
-function evaluateSectorBearish(s,ds){return engineSectorBearish(s,ds,data,dailyData())}
 let rWeeks=6,rZoom=false,rHistoryOpen=false;function rScale(values,zoom){let a=values.filter(Number.isFinite).sort((a,b)=>a-b);if(!a.length)return .575;let i=(a.length-1)*.9,j=Math.floor(i),q=a[j]+(a[Math.min(j+1,a.length-1)]-a[j])*(i-j);return Math.max(.5,zoom?q:a.at(-1))*(zoom?1:1.15)}
-function starMarkup(s,ds){const bull=evaluateSectorStars(s,ds),bear=evaluateSectorBearish(s,ds);const weak=!bull.score&&bear.score>0,e=weak?bear:bull;return e.score?`<span class="sectorstars${weak?' bearish':''}" data-star="${s[0]}" aria-label="${weak?'弱気':'強気'}${e.score} 評価理由">${(weak?'◆':'★').repeat(e.score)}</span>`:'';}
-function showStarReason(id){const s=S.find(s=>s[0]===id);if(!s)return;const ds=Object.keys(data.SPY).sort(),bull=evaluateSectorStars(s,ds),bear=evaluateSectorBearish(s,ds),weak=!bull.score&&bear.score>0,e=weak?bear:bull;$('starreason').textContent=`${s[1]} (${id})　${weak?'弱気':'強気'} ${e.score}/3`+'\n'+e.checks.map(c=>(c.pass===null?'— データ不足：':c.pass?'✓ ':'× ')+c.label).join('\n');$('stardialog').showModal();}
 const historyColors=['#00b000','#80d980','#969ba3','#ff9994','#ff3028'];
 function rInk(m){return historyColors[rRank(m)]||'var(--muted)'}
 function historyGradient(moves){let last=-1,run=0,stops=[];moves.forEach((m,i)=>{let k=rRank(m);run=k===last?run+1:1;last=k;let c=historyColors[k]||'#969ba3',alpha=k===5?0:Math.min(.68,.18+.10*(run-1));let rgba=`rgba(${parseInt(c.slice(1,3),16)},${parseInt(c.slice(3,5),16)},${parseInt(c.slice(5,7),16)},${alpha})`;stops.push(`${rgba} ${(i+.5)*100/6}%`)});return `linear-gradient(to right,${stops.join(',')})`}

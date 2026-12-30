@@ -160,3 +160,29 @@ html[data-theme=black] .simDetailHeading,html[data-theme=black] .simDetailHeadin
 .simModelTableFixed th,.simModelTableFixed td{min-width:76px;padding:8px 6px}
 .simModelTableFixed tr>th:first-child{position:sticky;left:0;z-index:1;background:var(--card);min-width:112px;max-width:132px;white-space:normal;box-shadow:1px 0 0 var(--border2)}
 .simModelTableFixed thead th:first-child{z-index:2}
+/* 046: nested settings, using the existing theme palette. */
+#blockbody6 .signalSettings{padding:0;background:var(--btn);overflow:hidden}
+#blockbody6 .signalSettings>summary{padding:12px 36px 12px 12px;background:var(--bar)}
+#blockbody6 .signalSettings>summary:after{right:12px}
+.rasrSettingsBody{padding:10px;background:var(--card);min-width:0}
+.rasrSettingsBody h4{margin:6px 0 10px;color:var(--accent);font-size:var(--fs-subheading)}
+.rasrSub{border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin:8px 0;background:var(--card)}
+.rasrSub>summary{display:flex;align-items:center;gap:6px;list-style:none;cursor:pointer;padding:10px;background:var(--btn);color:var(--fg)}
+.rasrSub>summary::-webkit-details-marker{display:none}
+.rasrSub>summary:after{content:'⌄';margin-left:auto;color:var(--muted)}
+.rasrSub[open]>summary:after{content:'⌃'}
+.rasrSummaryValue{margin-left:auto;font-size:var(--fs-caption);color:var(--notice);white-space:nowrap}
+.rasrSummaryValue+span{flex:none}
+.rasrSubBody{padding:10px;background:var(--card);min-width:0}
+.rasrSubBody .rankMeter{padding:0;border:0}
+.rasrSubBody .rankMeter>label{display:grid;grid-template-columns:1fr;gap:4px;margin:8px 0}
+.rasrSubBody .rankMeter>label select{width:100%;min-width:0;max-width:100%;text-align:left}
+.rasrSubBody .rankCells{gap:2px}
+.rasrSubBody .qsRules div{align-items:center;flex-wrap:wrap}
+.rasrSubBody .qsRules div>span:last-child{margin-left:auto;text-align:right}
+.rasrCompareControls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rasrCompareControls select{max-width:100%;min-width:0}
+html[data-theme="black"] #blockbody6 .signalSettings>summary{background:#303030}
+html[data-theme="black"] .rasrSub>summary{background:#282828}
+html[data-theme="black"] .rasrSubBody{background:#191919}
+html[data-theme="black"] .rasrSubBody select{background:#282828}
