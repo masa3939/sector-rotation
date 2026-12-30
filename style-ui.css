@@ -89,3 +89,11 @@ html[data-theme="lightorange"]{--settings-gear:#a65b20}
 /* Dark settings themes: white gear and expanded frame only. */
 html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]){--settings-gear:#ffffff}
 html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #settingspage .settingsblock{--menu-accent:#ffffff}
+
+/* 048: decorative brand animation, isolated from analysis controls. */
+#brandRotationMark,#brandWaveTitle{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+#brandRotationMark{transform-box:fill-box;transform-origin:center;transform-box:view-box;}
+#brandWaveTitle{white-space:pre;--brand-wave-color:var(--accent);}
+html[data-theme="black"] #brandWaveTitle{--brand-wave-color:#dfc46e;}
+#brandWaveTitle .brand-wave-letter{display:inline-block;white-space:pre;}
+#brandRotationMark:focus-visible,#brandWaveTitle:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
