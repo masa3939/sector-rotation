@@ -2,3 +2,6 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)ret
 
 // Switch visibility only: preserve inputs, running requests and results.
 for(const b of document.querySelectorAll('[data-ghtab]'))b.addEventListener('click',()=>{for(const x of document.querySelectorAll('[data-ghtab]')){const on=x===b;x.setAttribute('aria-selected',String(on));$('gh-'+x.dataset.ghtab).hidden=!on;}});
+
+// Display-only file selection feedback. Existing import handlers retain ownership.
+for(const id of ['masterFile','qualityImportFile']){const input=$(id),name=$(id+'Name');if(input&&name)input.addEventListener('change',()=>{name.textContent=input.files[0]?.name||'ファイル未選択'} ,true)}
