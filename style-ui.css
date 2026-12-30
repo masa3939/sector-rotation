@@ -103,3 +103,16 @@ html[data-theme="black"] #brandWaveTitle{--brand-wave-color:#dfc46e;}
 #defaultsFields .defaultsActions,.commonSaveActions{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;flex-wrap:wrap}#defaultsFields .defaultsActions button,.commonSaveActions button{width:auto;flex:0 0 auto;padding:9px 12px;white-space:nowrap}#defaultsFields .defaultsRow>input.defaultsAmount{box-sizing:border-box;height:32px;min-height:32px;max-height:32px;width:136px;margin:0;padding:3px 6px;font-size:16px;line-height:24px}#defaultsFields .defaultsGroup[hidden]{display:none!important}
 
 :is(.simRankChecks,.btChoices,#backupOptions,#defaultsFields .defaultsChoices) label:has(>input[type=checkbox]){position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid var(--border2);border-radius:8px;background:var(--btn);color:var(--fg);padding:8px 6px;margin:0;font-size:var(--fs-body);cursor:pointer;text-align:center;min-width:0}:is(.simRankChecks,.btChoices,#backupOptions,#defaultsFields .defaultsChoices) label:has(>input[type=checkbox]:checked){background:var(--sel)}:is(.simRankChecks,.btChoices,#backupOptions,#defaultsFields .defaultsChoices) label>input[type=checkbox]{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;min-height:0!important;margin:0!important;padding:0!important}:is(.simRankChecks,.btChoices,#backupOptions,#defaultsFields .defaultsChoices) label:has(>input:focus-visible){outline:2px solid var(--tab-selected);outline-offset:2px}#backupOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#defaultsFields .defaultsChoices{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+
+/* 058: shared presentation primitives; preserve native input semantics. */
+:root{--ui-control-radius:6px;--ui-control-height:32px;--ui-progress-color:var(--accent)}
+html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]){--ui-progress-color:#d5b45c}
+input[type=number],.uiNumeric,#virtualSimCost{text-align:right;font-variant-numeric:tabular-nums}
+input[type=date]{text-align:center;min-width:0;max-width:100%;box-sizing:border-box}
+input[type=date]::-webkit-date-and-time-value{text-align:center;margin:0;min-width:0}
+#defaultsFields .defaultsMarket{margin:0;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+#defaultsFields .defaultsMarket button{padding:7px 9px;font-size:var(--fs-body)}
+progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:7px;border:0;border-radius:8px;overflow:hidden;background:var(--border2);accent-color:var(--ui-progress-color)}
+progress::-webkit-progress-bar{background:var(--border2);border-radius:8px}
+progress::-webkit-progress-value{background:var(--ui-progress-color);border-radius:8px}
+progress::-moz-progress-bar{background:var(--ui-progress-color);border-radius:8px}
