@@ -45,3 +45,7 @@ button.actionButton[data-action-state]{color:transparent!important;}
 #signalSettings .rasrSub > .foldNativeBody > .nativeFoldFooter {margin-top:4px;}
 #signalSettings > .foldNativeBody > .nativeFoldFooter {margin-top:8px;}
 html[data-theme="black"] #signalSettings .rasrSub > .foldNativeBody {background:#191919;}
+
+/* 046: keep the parent settings boundary visible while expanded. */
+#blockbody6 #signalSettings[open]{border:1px solid var(--border2);border-radius:8px;overflow:hidden;}
+#blockbody6 #signalSettings[open]>summary{border-bottom:1px solid var(--border2);}
