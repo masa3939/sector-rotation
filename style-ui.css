@@ -135,3 +135,9 @@ progress::-moz-progress-bar{background:var(--ui-progress-color);border-radius:8p
 #backupOptions+nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px}
 #backupOptions+nav .uiSelectAction{width:auto;flex:0 0 auto}
 :is(.bt,.simhold,.rasrSubBody,#defaultsFields) select{box-sizing:border-box;border-radius:var(--ui-select-radius);min-width:0;max-width:100%;color:var(--fg);background-color:var(--btn);border:1px solid var(--border2)}
+
+/* 049: result heading; presentation only. */
+.simRankResultLabel{display:block;margin-bottom:4px;font-size:var(--fs-label)}
+/* 058: shared compact controls also in dynamically rendered chart actions. */
+.simLegendActions{flex-wrap:wrap}
+.simLegendActions .uiSelectAction{width:auto;max-width:100%;flex:0 0 auto}
