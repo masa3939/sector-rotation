@@ -18,6 +18,9 @@ function signalSwitch(m){signalMarket=m;virtualRender()}
 $('signalUS').onclick=()=>signalSwitch('US');$('signalJP').onclick=()=>signalSwitch('JP');for(let m of ['US','JP'])$('signalRank'+m).oninput=e=>renderRankMeter(m,Number(e.target.value));for(let m of ['US','JP'])$('signalRank'+m).onchange=e=>{signalRanks[m]=Number(e.target.value);try{localStorage.setItem('rasrSignalRanks',JSON.stringify(signalRanks))}catch{alert('順位設定を端末に保存できませんでした。')}syncSignalRank(m);virtualRender()};
 for(let m of ['US','JP'])$('signalModel'+m).onchange=e=>{signalModels[m]=Number(e.target.value);localStorage.setItem('rasrSignalModels',JSON.stringify(signalModels));virtualRender()};
 
-for(let [tab,panel] of [['rasrSignalTab','signalSection'],['rasrSimTab','rasrSimPanel']])$(tab).onclick=()=>{for(let [t,p] of [['rasrSignalTab','signalSection'],['rasrSimTab','rasrSimPanel']]){$(t).setAttribute('aria-selected',String(t===tab));$(p).hidden=p!==panel}};
+for(let [tab,panel] of [['rasrSignalTab','signalSection'],['rasrSimTab','rasrSimPanel']])$(tab).onclick=()=>{for(let [t,p] of [['rasrSignalTab','signalSection'],['rasrSimTab','rasrSimPanel']]){$(t).setAttribute('aria-selected',String(t===tab));$(p).hidden=p!==panel}if(tab==='rasrSimTab')simOpen()};
 
 for(let m of ['US','JP'])$('signalPurchase'+m).onchange=e=>{signalPurchases[m]=Number(e.target.value);localStorage.setItem('rasrSignalPurchases',JSON.stringify(signalPurchases));syncSignalRank(m);virtualRender()};
+
+// 047: settings are available after signal initialization.
+simApplySettings($('simMarket').value);virtualSimInputChanged();
