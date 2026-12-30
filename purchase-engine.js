@@ -1,0 +1,2 @@
+function rasrPurchaseStrong(s,m){return {...s,rows:s.ranking.slice(0,2).sort((a,b)=>(m.get(b.k)??0)-(m.get(a.k)??0)).slice(0,1)};}
+function rasrPurchase(s,model=1){if(model===1||!s?.ranking)return s; if(model!==2)throw Error('購入モデル不正');let order=s.ranking;if(s.state==='強気相場'){const k=s.rows[0].k;order=[s.ranking.find(x=>x.k===k),...s.ranking.filter(x=>x.k!==k)];}return {...s,rows:order.slice(0,3)};}
