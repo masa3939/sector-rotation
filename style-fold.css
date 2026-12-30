@@ -30,3 +30,18 @@ button.actionButton[data-action-state]{color:transparent!important;}
 
 #rank .rankitem>.rank[aria-expanded]::after{display:none}
 .dataTabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}.dataTabs button{font-size:12px!important;white-space:normal!important}.dataSpec{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#backupOptions label{display:block;margin:8px 0}
+
+/* 046 follow-up: scoped overrides for the shared native-fold adapter. */
+#signalSettings > .foldNativeBody {background:var(--card);padding:0 0 12px;}
+#signalSettings .rasrSub > summary {display:flex;align-items:center;gap:8px;min-width:0;padding:10px 32px 10px 10px!important;}
+#signalSettings .rasrSub > summary::after {right:12px!important;}
+#signalSettings .rasrMarketName {flex:0 0 auto;white-space:nowrap;}
+#signalSettings .rasrSummaryValue {margin-left:auto;text-align:right;min-width:0;white-space:nowrap;}
+#signalSettings > summary {padding:12px 32px 12px 12px!important;}
+#signalSettings > summary::after {right:12px!important;}
+#signalSettings .rasrSettingsBody {padding-bottom:0;}
+#signalSettings .rasrSubBody .rankLegend {margin:10px 0 0;gap:8px;}
+#signalSettings .rasrSub > .foldNativeBody {background:var(--card);padding-bottom:10px;}
+#signalSettings .rasrSub > .foldNativeBody > .nativeFoldFooter {margin-top:4px;}
+#signalSettings > .foldNativeBody > .nativeFoldFooter {margin-top:8px;}
+html[data-theme="black"] #signalSettings .rasrSub > .foldNativeBody {background:#191919;}
