@@ -1,11 +1,11 @@
-var signalPurchases={US:1,JP:1};try{let v=JSON.parse(localStorage.getItem('rasrSignalPurchases')||'{}');for(let m of ['US','JP'])if(v[m]===2)signalPurchases[m]=2;}catch{}
+var signalPurchases=defaultSignal('rasrSignalPurchases','D');
 function virtualRender(){try{virtualRenderCore()}catch(e){console.error("Quant research",e);$('virtualSignal').textContent="分析エラー："+e.message}}
 var signalHoldings={US:{},JP:{}};
-var signalMarket='US',signalRanks={US:8,JP:10};try{let r=JSON.parse(localStorage.getItem('rasrSignalRanks')||'{}');for(let m of ['US','JP'])if(Number.isInteger(r?.[m])&&r[m]>=1&&r[m]<=11)signalRanks[m]=Math.max(3,r[m])}catch{}
-var signalModels={US:1,JP:1};try{let v=JSON.parse(localStorage.getItem("rasrSignalModels")||"{}");for(let m of ["US","JP"])if(v[m]===2)signalModels[m]=2}catch{}
+var signalMarket=appDefault('signal'),signalRanks=defaultSignal('rasrSignalRanks','R');
+var signalModels=defaultSignal('rasrSignalModels','E');
 function renderRankMeter(m,n=signalRanks[m]){ $('signalRankValue'+m).textContent=n+'位以内';$('signalSellRule'+m).textContent=`E${signalModels[m]}・${n}位以内`;$('signalSummary'+m).textContent=`D${signalPurchases[m]}-E${signalModels[m]}・${n}位`; $('signalStrong'+m).textContent=signalPurchases[m]===1?'D1-1・1銘柄集中':'D2-1・3銘柄分散';$('signalStrongNote'+m).textContent=signalPurchases[m]===1?'上位2セクターから逆張り信頼性で選定':'相対期待値上位3セクター';$('signalWeakening'+m).textContent=`D${signalPurchases[m]}-2・3銘柄分散`;if($('rankMeter'+m).dataset.rank===String(n)+'-'+signalPurchases[m])return;$('rankMeter'+m).dataset.rank=String(n)+'-'+signalPurchases[m];$('rankMeter'+m).innerHTML=[['強気相場 D'+signalPurchases[m],signalPurchases[m]===1?2:3],['悪化中',3]].map(([label,buy])=>`<div class="rankMeterHead"><span>${label}</span><span>緩衝帯 ${n-buy}枠</span></div><div class="rankCells">${Array.from({length:11},(_,i)=>`<span class="${i<buy?'buy':i<n?'buffer':'sell'}">${i+1}</span>`).join('')}</div>`).join('');}
 function syncSignalRank(m){$('signalPurchase'+m).value=signalPurchases[m];$('signalModel'+m).value=signalModels[m];$('signalRank'+m).value=signalRanks[m];renderRankMeter(m);}
-try{localStorage.setItem('rasrSignalRanks',JSON.stringify(signalRanks))}catch{}
+
 for(let m of ['US','JP'])syncSignalRank(m);
 function signalEscape(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function signalQuantity(sell,buy,count){return sell>0&&buy>0?Math.floor(sell/count/buy):null}
@@ -15,12 +15,12 @@ function update(){let {held,bad,total,retained,targets,valid,spent,qs}=engineSig
 function setQty(t,v){holdings[t]=Math.min(100000000,Math.max(0,Math.floor(Number(v)||0)));update()}el.querySelectorAll('[data-qty]').forEach(e=>{e.oninput=()=>setQty(e.dataset.qty,e.value);e.onchange=()=>e.value=holdings[e.dataset.qty]||0});el.querySelectorAll('[data-step]').forEach(e=>e.onclick=()=>{let t=e.dataset.ticker;setQty(t,(holdings[t]||0)+Number(e.dataset.step));el.querySelector(`[data-qty="${t}"]`).value=holdings[t]});update()}
 
 function signalSwitch(m){signalMarket=m;virtualRender()}
-$('signalUS').onclick=()=>signalSwitch('US');$('signalJP').onclick=()=>signalSwitch('JP');for(let m of ['US','JP'])$('signalRank'+m).oninput=e=>renderRankMeter(m,Number(e.target.value));for(let m of ['US','JP'])$('signalRank'+m).onchange=e=>{signalRanks[m]=Number(e.target.value);try{localStorage.setItem('rasrSignalRanks',JSON.stringify(signalRanks))}catch{alert('順位設定を端末に保存できませんでした。')}syncSignalRank(m);virtualRender()};
-for(let m of ['US','JP'])$('signalModel'+m).onchange=e=>{signalModels[m]=Number(e.target.value);localStorage.setItem('rasrSignalModels',JSON.stringify(signalModels));virtualRender()};
+$('signalUS').onclick=()=>signalSwitch('US');$('signalJP').onclick=()=>signalSwitch('JP');for(let m of ['US','JP'])$('signalRank'+m).oninput=e=>renderRankMeter(m,Number(e.target.value));for(let m of ['US','JP'])$('signalRank'+m).onchange=e=>{signalRanks[m]=Number(e.target.value);try{defaultSaveUser('rasrSignalRanks',JSON.stringify(signalRanks))}catch{alert('順位設定を端末に保存できませんでした。')}syncSignalRank(m);virtualRender()};
+for(let m of ['US','JP'])$('signalModel'+m).onchange=e=>{signalModels[m]=Number(e.target.value);defaultSaveUser('rasrSignalModels',JSON.stringify(signalModels));virtualRender()};
 
 for(let [tab,panel] of [['rasrSignalTab','signalSection'],['rasrSimTab','rasrSimPanel']])$(tab).onclick=()=>{for(let [t,p] of [['rasrSignalTab','signalSection'],['rasrSimTab','rasrSimPanel']]){$(t).setAttribute('aria-selected',String(t===tab));$(p).hidden=p!==panel}if(tab==='rasrSimTab')simOpen()};
 
-for(let m of ['US','JP'])$('signalPurchase'+m).onchange=e=>{signalPurchases[m]=Number(e.target.value);localStorage.setItem('rasrSignalPurchases',JSON.stringify(signalPurchases));syncSignalRank(m);virtualRender()};
+for(let m of ['US','JP'])$('signalPurchase'+m).onchange=e=>{signalPurchases[m]=Number(e.target.value);defaultSaveUser('rasrSignalPurchases',JSON.stringify(signalPurchases));syncSignalRank(m);virtualRender()};
 
 // 047: settings are available after signal initialization.
 simApplySettings($('simMarket').value);virtualSimInputChanged();

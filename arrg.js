@@ -1,5 +1,5 @@
 function rHistory(s,ds,weeks=6){return engineRHistory(s,ds,weeks,data)}
-let rWeeks=6,rZoom=false,rHistoryOpen=false;function rScale(values,zoom){let a=values.filter(Number.isFinite).sort((a,b)=>a-b);if(!a.length)return .575;let i=(a.length-1)*.9,j=Math.floor(i),q=a[j]+(a[Math.min(j+1,a.length-1)]-a[j])*(i-j);return Math.max(.5,zoom?q:a.at(-1))*(zoom?1:1.15)}
+let rWeeks=appDefault('weeks'),rZoom=false,rHistoryOpen=false;function rScale(values,zoom){let a=values.filter(Number.isFinite).sort((a,b)=>a-b);if(!a.length)return .575;let i=(a.length-1)*.9,j=Math.floor(i),q=a[j]+(a[Math.min(j+1,a.length-1)]-a[j])*(i-j);return Math.max(.5,zoom?q:a.at(-1))*(zoom?1:1.15)}
 const historyColors=['#00b000','#80d980','#969ba3','#ff9994','#ff3028'];
 function rInk(m){return historyColors[rRank(m)]||'var(--muted)'}
 function historyGradient(moves){let last=-1,run=0,stops=[];moves.forEach((m,i)=>{let k=rRank(m);run=k===last?run+1:1;last=k;let c=historyColors[k]||'#969ba3',alpha=k===5?0:Math.min(.68,.18+.10*(run-1));let rgba=`rgba(${parseInt(c.slice(1,3),16)},${parseInt(c.slice(3,5),16)},${parseInt(c.slice(5,7),16)},${alpha})`;stops.push(`${rgba} ${(i+.5)*100/6}%`)});return `linear-gradient(to right,${stops.join(',')})`}

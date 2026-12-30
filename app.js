@@ -8,7 +8,7 @@ function startupFinish(error){
   if(error){document.documentElement.dataset.startup='error';$('startupStatus').textContent='起動に失敗しました：'+error.message+'\nアプリを再起動してください。';return;}
   $('analysispage').inert=false;$('settingspage').inert=false;$('startupStatus').hidden=true;delete document.documentElement.dataset.startup;
 }
-applyTheme(getPref('sr125-theme'));
+applyTheme(defaultTheme());
 document.querySelectorAll('.colorpick').forEach(b=>b.onclick=()=>{if(document.documentElement.dataset.startup)return;applyTheme(b.dataset.color,true)});
 startupMark('HTML・スクリプト・設定準備');
 try{
