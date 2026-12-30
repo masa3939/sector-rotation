@@ -129,4 +129,9 @@ progress::-moz-progress-bar{background:var(--ui-progress-color);border-radius:8p
 
 /* 058 stage 4: existing card dimensions as shared tokens. */
 :root{--ui-section-radius:16px;--ui-section-padding:14px;--ui-group-radius:8px;--ui-group-gap:8px;--ui-detail-radius:12px;--ui-detail-padding:12px}
-#backupOptions ~ .uiSelectAction,.uiSelectAction{box-sizing:border-box;max-width:100%}
+.uiSelectAction{box-sizing:border-box;max-width:100%}
+:root{--ui-selection-action-gap:16px;--ui-select-radius:8px;--ui-select-padding:8px}
+#backupOptions+nav,.simbox .simRankActions{margin-top:var(--ui-selection-action-gap)}
+#backupOptions+nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+#backupOptions+nav .uiSelectAction{width:auto;flex:0 0 auto}
+:is(.bt,.simhold,.rasrSubBody,#defaultsFields) select{box-sizing:border-box;border-radius:var(--ui-select-radius);min-width:0;max-width:100%;color:var(--fg);background-color:var(--btn);border:1px solid var(--border2)}
