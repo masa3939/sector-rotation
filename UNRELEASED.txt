@@ -1,2 +1,4 @@
 1.6.33 — 063 presentation repair: relocated CSS scopes, signal cards, settings headings, SVG diagrams, dashboard colors, fixed navigation sizing.
 72/72 engine result hashes match v1.6.31 baseline; eight protected engine hashes unchanged. JS syntax and static HTML/CSS checks passed. Browser rendering, iPhone safe area, IndexedDB roundtrip and performance remain pending; prior RG open items remain open.
+
+v1.6.34 / 064: fixed navigation layout, dashboard market and zero-centered bars, ARRG metadata, settings frame and direct rules, independent operation cards. iPhone visual verification pending.

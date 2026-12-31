@@ -23,11 +23,13 @@ function navigationMount(){
  const footer=foldFooter(document.createElement('button'));footer.onclick=()=>button.click();content.append(footer);return section;
  }
  const op=settingSection('運用設定','navOperationSettings',[parts[1],parts[2],parts[4]]);
- const rules=settingSection('売買ルール','navTradingRules',[parts[3]]);
+ const ruleBody=parts[3].querySelector('.rasrSubBody');
+ const rules=settingSection('売買ルール','navTradingRules',[ruleBody]);
+ op.classList.add('navRelocatedSettings');rules.classList.add('navRelocatedSettings');
  settings.prepend(op,rules);$('signalSettings').hidden=true;
  $('settings').hidden=true;
  // Dashboard population is a separate stage (062-03).
  dashboardMount(analysis); dashboardRefresh();
- const viewport=window.visualViewport; if(viewport){const keyboard=()=>{const focused=document.activeElement;document.documentElement.classList.toggle('navKeyboard',!!focused?.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea')&&window.innerHeight-viewport.height>120);};viewport.addEventListener('resize',keyboard);document.addEventListener('focusin',keyboard);document.addEventListener('focusout',()=>requestAnimationFrame(keyboard));}
+ const viewport=window.visualViewport; if(viewport){const keyboard=()=>{const focused=document.activeElement;document.documentElement.classList.toggle('navKeyboard',!!focused?.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea')&&window.innerHeight-viewport.height>120);};viewport.addEventListener('resize',keyboard);keyboard();document.addEventListener('focusin',keyboard);document.addEventListener('focusout',()=>requestAnimationFrame(keyboard));}
  navigationBind({operation,analysis,research,settings});
 }
