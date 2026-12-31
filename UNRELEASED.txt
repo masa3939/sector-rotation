@@ -31,3 +31,5 @@ v1.6.50 / 079-02, 079-03: holdings market tabs and heading; shared year navigati
 1.6.51: 079-05/06 holdings spacing; 079-07 modal stock detail animation.
 
 1.6.52 / 079-08: holdings heading and year controls on one row; holdings-only CSS; device verification pending.
+
+1.6.53 / 079-09: align holdings market tab horizontal position with operation; holdings-only CSS; device verification pending.

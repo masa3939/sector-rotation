@@ -332,3 +332,6 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #holdingspage .holdingsHeading h2{margin:0;flex:0 0 auto;white-space:nowrap}
 #holdingspage .holdingsHeading .masteryears{margin:0;gap:4px;justify-content:flex-end;flex:0 0 auto}
 #holdingspage .holdingsHeading .masteryears output{min-width:48px}
+
+/* 079-09: align holdings market tabs with operation (19px minus operation page 2px outset). */
+#holdingspage .holdingsMarkets{margin-inline:17px;}
