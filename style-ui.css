@@ -261,5 +261,9 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #operationpage .signalFrame,#operationpage .signalFrame.flow68{padding-inline:19px;}
 #virtualSignal{touch-action:pan-y;min-width:0;}
 #operationpage{overflow-x:clip;}
-.signalGhost70{position:fixed;z-index:3;pointer-events:none;overflow:hidden;touch-action:none;}
-.signalGhost70 .signalFrame{padding-inline:19px;position:relative;}
+/* 071: keep both animation layers in the operation CSS scope. */
+.signalStage71{position:relative;overflow:hidden;min-width:0;touch-action:pan-y;isolation:isolate;}
+.signalStage71 #virtualSignal{position:relative;touch-action:pan-y;}
+.signalGhost71{position:absolute;inset:0 0 auto;width:100%;pointer-events:none;touch-action:none;}
+.signalStage71 .signalFrame{touch-action:pan-y;}
+

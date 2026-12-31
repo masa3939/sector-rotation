@@ -9,3 +9,5 @@ v1.6.36 / 066: signal info button isolated to 44px; floating navigation lowered 
 v1.6.39 / 069-01–06: card-color gradient 3px flow, test-mode quantity controls, reason dialog alignment, header version, theme capsule, market alignment.
 
 v1.6.40 / 070-01: standard market tabs, symmetric card gutters, swipe and per-market scroll.
+
+1.6.41 / 071: scoped market slide layers; stable capture touch tracking; device verification pending.
