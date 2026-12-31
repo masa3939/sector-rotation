@@ -326,3 +326,9 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #holdingspage h2{margin:12px 0 4px}
 #holdingspage .masteryears{margin:4px 0}
 #holdingspage .holdingsCount{margin:8px 0 12px}
+
+/* 079-08: compact holdings heading; shared year controls unchanged elsewhere. */
+#holdingspage .holdingsHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
+#holdingspage .holdingsHeading h2{margin:0;flex:0 0 auto;white-space:nowrap}
+#holdingspage .holdingsHeading .masteryears{margin:0;gap:4px;justify-content:flex-end;flex:0 0 auto}
+#holdingspage .holdingsHeading .masteryears output{min-width:48px}
