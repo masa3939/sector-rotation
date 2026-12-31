@@ -23,3 +23,7 @@ v1.6.40 / 070-01: standard market tabs, symmetric card gutters, swipe and per-ma
 1.6.46 / 076-01: bounded overlap revisions (open/close 0.01%, high/low 0.2%), no day cap, in-memory diagnostics.
 
 1.6.47 / 077-01: transparent directional swipe hint on first trade card divider; two cycles, static afterwards.
+
+1.6.49 / 079-01, 079-04: dialog initial focus on heading; hide legacy settings button before startup and render initial version text.
+
+v1.6.50 / 079-02, 079-03: holdings market tabs and heading; shared year navigation for holdings, annual representatives and holidays. Presentation only.
