@@ -277,4 +277,6 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #operationpage #signalMarkets.rasrTabs::after{content:'';position:absolute;bottom:0;left:0;width:50%;height:2px;background:var(--tab-selected,#d5b45c);transform:translateX(var(--market72,0%));pointer-events:none;}
 #operationpage #signalMarkets.rasrTabs button{border-bottom-color:transparent;}
 
-#operationpage #signalMarkets.rasrTabs.moving72::after{transition:transform var(--duration72,280ms) cubic-bezier(.2,.75,.25,1);}
+#operationpage #signalMarkets.rasrTabs.moving72::after{transition:transform var(--duration72,280ms) var(--easing73,cubic-bezier(.2,.75,.25,1));}
+
+#navTradingRules .modelTabs73{grid-template-columns:repeat(3,minmax(0,1fr));}

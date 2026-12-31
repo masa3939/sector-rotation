@@ -13,3 +13,5 @@ v1.6.40 / 070-01: standard market tabs, symmetric card gutters, swipe and per-ma
 1.6.41 / 071: scoped market slide layers; stable capture touch tracking; device verification pending.
 
 1.6.42 / 072-01: continuous market pages, scoped signal DOM and gesture track. Static checks only; iOS verification pending.
+
+1.6.43 / 073-01–07: tap 400ms; standard model tabs, overview relocation, settings labels and explanatory display removal.
