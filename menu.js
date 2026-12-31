@@ -3,7 +3,7 @@ const menuKey='sr-menu-v1';
 const menuPalette=['#e98289','#df91b6','#e49a59','#dfc46e','#42ad80','#77c6d8','#76a7e5','#a68cdb','#aab4c2','#eeeeee'];
 const menuNodes=new Map([...$('analysispage').querySelectorAll(':scope > section.analysisblock')].map(el=>[el.querySelector('.sectiontoggle').getAttribute('aria-controls'),el]));
 const menuDefaults=[...menuNodes].map(([id,el])=>({id,color:el.querySelector('.sectionmark').style.color}));
-const menuDefaultColors=['#dfc46e','#76a7e5','#e98289','#42ad80','#a68cdb','#aab4c2','#aab4c2'];
+const menuDefaultColors=['#dfc46e','#76a7e5','#e98289','#42ad80','#a68cdb','#aab4c2'];
 menuDefaults.forEach((x,i)=>x.color=menuDefaultColors[i]);
 function normalizeMenu(v){const defaults=()=>menuDefaults.map(x=>({...x}));if(!Array.isArray(v))return defaults();let seen=new Set(),out=[];for(const x of v){if(!x||typeof x.id!=='string'||seen.has(x.id))return defaults();seen.add(x.id);if(!menuNodes.has(x.id))continue;if(!menuPalette.includes(x.color))return defaults();out.push({id:x.id,color:x.color})}return out.concat(defaults().filter(x=>!seen.has(x.id)))}
 let menuSaved=normalizeMenu(null);try{menuSaved=normalizeMenu(JSON.parse(localStorage.getItem(menuKey)))}catch{}let menuDraft=menuSaved.map(x=>({...x})),menuEditing='';
