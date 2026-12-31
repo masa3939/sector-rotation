@@ -189,3 +189,14 @@ html[data-theme="black"] .rasrSubBody select{background:#282828}
 
 /* 047 */
 .simTradeConditions>summary{cursor:pointer}.simTradeConditions>summary small{display:block;margin:5px 0 0 16px;color:var(--muted);font-weight:400;line-height:1.5}.simTradeConditions[open]>summary small{display:none}.simResultHeader{margin-top:24px;padding-top:15px;border-top:1px solid var(--border2);color:var(--accent)}.simResultHeader[hidden]{display:none}.simResultHeading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.simResultHeading h3{display:flex;align-items:center;gap:5px;margin:0;font-size:clamp(12px,3.8vw,16px);color:inherit;white-space:nowrap;flex:0 0 auto}.simResultHeading svg{width:20px;height:20px;flex:none}#simCameraBox .simResultHeading>button{flex:0 0 auto;width:auto;min-width:0;max-width:100%;margin:0;padding:6px 8px;min-height:36px;font-size:12px;white-space:nowrap}.simResultHeader>small{display:block;margin:8px 0 12px;color:var(--muted);line-height:1.5}html[data-theme="black"] .simResultHeader{color:#dfc46e}
+
+/* 077-01: transparent overlay, no layout or hit-test footprint. */
+#operationpage .signalPriceRow{position:relative;}
+#operationpage .swipeHint77{display:block;position:absolute;left:0;right:0;bottom:-12px;height:0;pointer-events:none;z-index:1;color:#888;--swipe77:-24px;}
+#operationpage .signalPage72[data-market="JP"] .swipeHint77{--swipe77:24px;}
+#operationpage .swipeHint77Motion{position:absolute;right:4px;top:-12px;display:flex;flex-direction:column;align-items:center;gap:0;line-height:10px;font-size:9px;font-weight:700;white-space:nowrap;background:transparent;}
+#operationpage .signalPage72[data-market="JP"] .swipeHint77Motion{right:auto;left:4px;}
+#operationpage .swipeHint77Motion svg{display:block;flex:none;overflow:visible;}
+#operationpage .swipeHint77Motion.play77{animation:swipe77 1s ease-in-out 2;}
+@keyframes swipe77{0%,100%{transform:translateX(0)}55%{transform:translateX(var(--swipe77))}}
+@media(prefers-reduced-motion:reduce){#operationpage .swipeHint77Motion.play77{animation:none}}
