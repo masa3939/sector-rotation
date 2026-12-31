@@ -5,3 +5,5 @@ v1.6.34 / 064: fixed navigation layout, dashboard market and zero-centered bars,
 v1.6.35 / 065: floating nav, signal reasons, dashboard history and sector dialog, settings tabs and overview.
 
 v1.6.36 / 066: signal info button isolated to 44px; floating navigation lowered and opacity reduced.
+
+v1.6.39 / 069-01–06: card-color gradient 3px flow, test-mode quantity controls, reason dialog alignment, header version, theme capsule, market alignment.
