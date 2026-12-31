@@ -87,7 +87,7 @@ html[data-theme="light"] .rankmark,html[data-theme="lightpink"] .rankmark,html[d
 :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalAlert[hidden]{display:none}
 :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalReasons{border-top:1px solid var(--border2);margin-top:8px;padding-top:8px}
 :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) #signalDates{display:block;margin:4px 0 8px}
-:is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) #signalTotal{font-size:18px}
+:is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalTotal72{font-size:18px}
 
 .mastermarkets,.stockpanel .market-tabs.mastermarkets{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0}
 .mastermarkets button,.simbox .mastermarkets button,.stockpanel .market-tabs.mastermarkets button{flex:0 0 auto;width:auto;margin:0;padding:10px 12px;min-height:44px;border:1px solid var(--border2);border-radius:24px;background:var(--btn);color:var(--fg);opacity:.65;font:inherit;box-shadow:none}

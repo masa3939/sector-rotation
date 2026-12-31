@@ -109,7 +109,7 @@ html[data-theme^=light] :is(#blockbody6,#operationpage,#settingspage .rasrSettin
 :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalArrow svg{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:44px;height:62px;opacity:.85;overflow:visible}
 html[data-theme^=light] :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalArrow svg{opacity:.25}
 :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalArrow+.signalGroup{position:relative;margin:-24px 0 0;line-height:20px;pointer-events:none}
-:is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) #signalTargets>.signalItem:first-child{margin-top:4px}
+:is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalTargets72>.signalItem:first-child{margin-top:4px}
 
 /* 010–014: presentation only */
 :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalItem .signalMark{width:32px;height:32px;flex:0 0 32px;aspect-ratio:1;padding:0}

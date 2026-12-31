@@ -267,3 +267,14 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 .signalGhost71{position:absolute;inset:0 0 auto;width:100%;pointer-events:none;touch-action:none;}
 .signalStage71 .signalFrame{touch-action:pan-y;}
 
+
+/* 072: continuous two-page track */
+.signalStage72{position:relative;overflow:hidden;touch-action:pan-y;min-width:0;pointer-events:auto;}
+.signalTrack72{display:flex;align-items:flex-start;width:100%;will-change:transform;touch-action:pan-y;}
+.signalPage72{flex:0 0 100%;min-width:0;touch-action:pan-y;}
+.signalPage72[inert]{pointer-events:none;}
+#operationpage #signalMarkets.rasrTabs{position:relative;}
+#operationpage #signalMarkets.rasrTabs::after{content:'';position:absolute;bottom:0;left:0;width:50%;height:2px;background:var(--tab-selected,#d5b45c);transform:translateX(var(--market72,0%));pointer-events:none;}
+#operationpage #signalMarkets.rasrTabs button{border-bottom-color:transparent;}
+
+#operationpage #signalMarkets.rasrTabs.moving72::after{transition:transform var(--duration72,280ms) cubic-bezier(.2,.75,.25,1);}
