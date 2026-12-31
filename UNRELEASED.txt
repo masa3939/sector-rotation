@@ -1,2 +1,2 @@
-1.6.32 — 062 navigation and page reorganization; candidate for iPhone verification.
-72/72 engine result hashes matched v1.6.31 baseline; eight protected engine hashes unchanged. JS syntax and static HTML checks passed. Menu normalization compatibility checked in Node. Browser integration, IndexedDB roundtrip, performance and iPhone/PWA behavior pending. Prior RG open items remain open.
+1.6.33 — 063 presentation repair: relocated CSS scopes, signal cards, settings headings, SVG diagrams, dashboard colors, fixed navigation sizing.
+72/72 engine result hashes match v1.6.31 baseline; eight protected engine hashes unchanged. JS syntax and static HTML/CSS checks passed. Browser rendering, iPhone safe area, IndexedDB roundtrip and performance remain pending; prior RG open items remain open.

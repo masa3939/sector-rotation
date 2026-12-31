@@ -10,14 +10,20 @@ function navigationMount(){
  const operation=document.createElement('div');operation.id='operationpage';
  const analysis=document.createElement('div');analysis.id='dashboardpage';
  main.insertBefore(operation,research);main.insertBefore(analysis,research);
- operation.append($('masterSetupNotice'),$('signalSection'));$('signalSection').hidden=false;
+ operation.append($('masterSetupNotice'),$('signalSection'));operation.classList.add('qsStrategy');$('signalSection').hidden=false;
  const tabs=$('rasrSignalTab').parentNode;tabs.hidden=true;$('rasrSimPanel').hidden=false;
  const body=$('signalSettings').querySelector('.rasrSettingsBody');
  const parts=[...body.children];
- function settingSection(title,id,nodes){const section=document.createElement('section');section.className='analysisblock settingsblock';const details=document.createElement('details');details.id=id;const summary=document.createElement('summary');summary.textContent=title;details.append(summary,...nodes);section.append(details);return section;}
- const op=settingSection('運用設定','navOperationSettings',parts.slice(1,3));
- op.querySelector('details').append(parts[4]);
- const rules=settingSection('売買ルール','navTradingRules',parts.slice(3,4));
+ function settingSection(title,id,nodes){
+ const section=settings.querySelector(':scope > section.analysisblock').cloneNode(true);
+ const button=section.querySelector('.sectiontoggle'),content=section.querySelector('.sectionbody');
+ button.setAttribute('aria-controls',id);button.setAttribute('aria-expanded','false');button.querySelector('.sectionname').textContent=title;
+ section.classList.add('collapsed');content.id=id;content.hidden=true;content.classList.add('rasrSettingsBody');content.replaceChildren(...nodes);
+ button.addEventListener('click',()=>{if(foldBusy)return;const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));section.classList.toggle('collapsed',open);toggleFold(content,!open,button);});
+ const footer=foldFooter(document.createElement('button'));footer.onclick=()=>button.click();content.append(footer);return section;
+ }
+ const op=settingSection('運用設定','navOperationSettings',[parts[1],parts[2],parts[4]]);
+ const rules=settingSection('売買ルール','navTradingRules',[parts[3]]);
  settings.prepend(op,rules);$('signalSettings').hidden=true;
  $('settings').hidden=true;
  // Dashboard population is a separate stage (062-03).

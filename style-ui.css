@@ -158,3 +158,14 @@ html.appConfirmOpen,html.appConfirmOpen body{overflow:hidden;overscroll-behavior
 .menuEditRow input[type=checkbox]{width:18px;height:18px;margin:0;justify-self:center}
 
 .fixedNavReady.navKeyboard #fixedNav{display:none!important}
+
+/* 063: relocated component presentation */
+#operationpage.qsStrategy{border:0;padding:0;border-radius:0}
+#fixedNav{height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+#fixedNav button{height:56px;min-height:0;margin:0}
+.fixedNavReady main{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+#navOperationSettings,#navTradingRules{padding:10px 0}
+#navOperationSettings .rasrHeaderIcon,#navTradingRules .rasrHeaderIcon{width:22px;height:22px;flex:0 0 22px}
+#navOperationSettings .rasrHeaderIcon svg,#navTradingRules .rasrHeaderIcon svg{width:100%;height:100%}
+#dashboardpage{--sg:#6dce98;--sr:#ff7777;--sy:#d5b94d;--sb:#75b5ed}
+html[data-theme^=light] #dashboardpage{--sg:#00865e;--sr:#c43838;--sy:#886800;--sb:#2563a5}

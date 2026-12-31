@@ -1,5 +1,5 @@
 /* Shared fold controls and theme-aware display tokens. */
-button.foldFooter, #oppRank button.foldFooter, #blockbody6 button.foldFooter {display:grid;place-items:center;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;padding:0;margin:12px auto 0;border:1px solid var(--border2)!important;border-radius:50%;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;flex:none;}
+button.foldFooter, #oppRank button.foldFooter, :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) button.foldFooter {display:grid;place-items:center;width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;padding:0;margin:12px auto 0;border:1px solid var(--border2)!important;border-radius:50%;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;flex:none;}
 button.foldFooter svg{width:24px;height:24px;}
 .foldNative>summary{display:block;position:relative;list-style:none;cursor:pointer;padding-right:26px!important;}
 .foldNative>summary::-webkit-details-marker{display:none;}
@@ -32,40 +32,40 @@ button.actionButton[data-action-state]{color:transparent!important;}
 .dataTabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}.dataTabs button{font-size:12px!important;white-space:normal!important}.dataSpec{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#backupOptions label{display:block;margin:8px 0}
 
 /* 046 follow-up: scoped overrides for the shared native-fold adapter. */
-#signalSettings > .foldNativeBody {background:var(--card);padding:0 0 12px;}
-#signalSettings .rasrSub > summary {display:flex;align-items:center;gap:8px;min-width:0;padding:10px 32px 10px 10px!important;}
-#signalSettings .rasrSub > summary::after {right:12px!important;}
-#signalSettings .rasrMarketName {flex:0 0 auto;white-space:nowrap;}
-#signalSettings .rasrSummaryValue {margin-left:auto;text-align:right;min-width:0;white-space:nowrap;}
-#signalSettings > summary {padding:12px 32px 12px 12px!important;}
-#signalSettings > summary::after {right:12px!important;}
-#signalSettings .rasrSettingsBody {padding-bottom:0;}
-#signalSettings .rasrSubBody .rankLegend {margin:10px 0 0;gap:8px;}
-#signalSettings .rasrSub > .foldNativeBody {background:var(--card);padding-bottom:10px;}
-#signalSettings .rasrSub > .foldNativeBody > .nativeFoldFooter {margin-top:4px;}
-#signalSettings > .foldNativeBody > .nativeFoldFooter {margin-top:8px;}
-html[data-theme="black"] #signalSettings .rasrSub > .foldNativeBody {background:#191919;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) > .foldNativeBody {background:var(--card);padding:0 0 12px;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrSub > summary {display:flex;align-items:center;gap:8px;min-width:0;padding:10px 32px 10px 10px!important;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrSub > summary::after {right:12px!important;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrMarketName {flex:0 0 auto;white-space:nowrap;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrSummaryValue {margin-left:auto;text-align:right;min-width:0;white-space:nowrap;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) > summary {padding:12px 32px 12px 12px!important;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) > summary::after {right:12px!important;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrSettingsBody {padding-bottom:0;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrSubBody .rankLegend {margin:10px 0 0;gap:8px;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrSub > .foldNativeBody {background:var(--card);padding-bottom:10px;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrSub > .foldNativeBody > .nativeFoldFooter {margin-top:4px;}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) > .foldNativeBody > .nativeFoldFooter {margin-top:8px;}
+html[data-theme="black"] :is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrSub > .foldNativeBody {background:#191919;}
 
 /* 046: keep the parent settings boundary visible while expanded. */
-#blockbody6 #signalSettings[open]{border:1px solid var(--border2);border-radius:8px;overflow:hidden;}
-#blockbody6 #signalSettings[open]>summary{border-bottom:1px solid var(--border2);}
+:is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) #signalSettings[open]{border:1px solid var(--border2);border-radius:8px;overflow:hidden;}
+:is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) #signalSettings[open]>summary{border-bottom:1px solid var(--border2);}
 
 /* 046 model overview and rule presentation */
-#signalSettings .rasrHeaderIcon,#signalSettings .rasrHeaderFlag{width:22px;height:22px;flex:0 0 22px;display:inline-flex;align-items:center;justify-content:center;color:var(--notice)}
-#signalSettings .rasrTopic{color:var(--blue);font-weight:600;margin:8px 0 12px}
-#signalSettings .rasrRuleDivider{border:0;border-top:1px solid var(--border2);margin:16px 0}
-#signalSettings .rasrSellExplanation,#signalSettings .rasrRuleConditions{background:var(--btn);border-radius:7px;padding:10px;margin:12px 0;font-size:var(--fs-caption)}
-#signalSettings .rasrSellExplanation p{margin:4px 0 12px;color:var(--muted)}
-#signalSettings .rasrSellExplanation p:last-child{margin-bottom:0}
-#signalSettings .rasrOverviewPart{margin:0;padding:12px 0;border:0;background:transparent;box-shadow:none}
-#signalSettings .rasrOverviewPart+.rasrOverviewPart{border-top:1px solid var(--border2)}
-#signalSettings .rasrOverviewPart ul{padding-left:1.3em;margin:8px 0;font-size:var(--fs-body);line-height:1.55}
-#signalSettings .rasrOverviewPart li+li{margin-top:5px}
-#signalSettings .rasrDiagram{display:block;width:100%;height:auto;max-width:420px;margin:0 auto;--diagram-purple:#b59ad9}
-html[data-theme^="light"] #signalSettings .rasrDiagram{--diagram-purple:#7953a0}
-#signalSettings .rasrDiagram .blue{color:var(--sb)}#signalSettings .rasrDiagram .green{color:var(--sg)}#signalSettings .rasrDiagram .red{color:var(--sr)}#signalSettings .rasrDiagram .yellow{color:var(--sy)}#signalSettings .rasrDiagram .gold{color:var(--notice)}#signalSettings .rasrDiagram .purple{color:var(--diagram-purple)}#signalSettings .rasrDiagram .neutral{color:var(--muted)}
-#signalSettings .rasrDiagram text{fill:currentColor;stroke:none}#signalSettings .rasrDiagram .ink{color:var(--fg)}#signalSettings .rasrDiagram .muted{color:var(--muted)}#signalSettings .rasrDiagram .bold{font-weight:600}
-#signalSettings .rasrDiagram .tile{fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-opacity:.7;stroke-width:1}
-#signalSettings .rasrDiagram .connector{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-#signalSettings .rasrDiagram .trend{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrHeaderIcon,:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrHeaderFlag{width:22px;height:22px;flex:0 0 22px;display:inline-flex;align-items:center;justify-content:center;color:var(--notice)}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrTopic{color:var(--blue);font-weight:600;margin:8px 0 12px}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrRuleDivider{border:0;border-top:1px solid var(--border2);margin:16px 0}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrSellExplanation,:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrRuleConditions{background:var(--btn);border-radius:7px;padding:10px;margin:12px 0;font-size:var(--fs-caption)}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrSellExplanation p{margin:4px 0 12px;color:var(--muted)}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrSellExplanation p:last-child{margin-bottom:0}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrOverviewPart{margin:0;padding:12px 0;border:0;background:transparent;box-shadow:none}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrOverviewPart+.rasrOverviewPart{border-top:1px solid var(--border2)}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrOverviewPart ul{padding-left:1.3em;margin:8px 0;font-size:var(--fs-body);line-height:1.55}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrOverviewPart li+li{margin-top:5px}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram{display:block;width:100%;height:auto;max-width:420px;margin:0 auto;--diagram-purple:#b59ad9}
+html[data-theme^="light"] :is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram{--diagram-purple:#7953a0}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .blue{color:var(--sb)}:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .green{color:var(--sg)}:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .red{color:var(--sr)}:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .yellow{color:var(--sy)}:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .gold{color:var(--notice)}:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .purple{color:var(--diagram-purple)}:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .neutral{color:var(--muted)}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram text{fill:currentColor;stroke:none}:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .ink{color:var(--fg)}:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .muted{color:var(--muted)}:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .bold{font-weight:600}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .tile{fill:currentColor;fill-opacity:.08;stroke:currentColor;stroke-opacity:.7;stroke-width:1}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .connector{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+:is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .trend{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .rasrSignalDates{display:block;margin:4px 0 10px}
