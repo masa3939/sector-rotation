@@ -46,8 +46,7 @@ button:is([data-p],[data-rw],[data-h]){border-radius:8px;font-weight:500}
 button:is([data-p],[data-rw],[data-h]).on{border-color:var(--fg);color:var(--fg);font-weight:600}
 button:is([data-t],[data-rt]){border-radius:8px}
 button:is([data-t],[data-rt]).on{border-color:var(--fg)}
-button:is(.mapCamera,.gear){border-radius:8px}
-button[data-step]{border-radius:8px}
+button:is(.mapCamera,.gear),button[data-step]{border-radius:8px}
 
 #settingspage section>details>summary{font-size:var(--fs-heading);font-weight:600;cursor:pointer}#settingspage section>details details>summary{font-size:var(--fs-subheading);font-weight:600}#settingspage section{font-size:var(--fs-body)}#settingspage .dbrow{display:grid;grid-template-columns: minmax(0,48%) minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}#settingspage .dbrow button{width:100%;height:58px;font-size:var(--fs-body)}#settingspage .dbrow small{overflow-wrap:anywhere}#settingspage input[type=date]{font:inherit;color:var(--fg);background:var(--btn);border:1px solid var(--border2);border-radius:6px;padding:7px;margin:4px}#settingspage details details{margin:12px 0}#snapshotInfo,#snapshotRange{white-space:pre-line}
 
