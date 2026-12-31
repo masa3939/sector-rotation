@@ -319,3 +319,10 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #blockbody7 .masteryears,#holdingspage .masteryears{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0}
 #blockbody7 .masteryears output,#holdingspage .masteryears output{font-size:16px;font-weight:700;min-width:64px;text-align:center;color:var(--fg)}
 #blockbody7 .masteryears button,#holdingspage .masteryears button{box-sizing:border-box;width:44px;min-width:44px;height:44px;min-height:44px;flex:0 0 44px;padding:0;margin:0;border:0;background:transparent;font-size:24px;color:var(--fg)}
+
+/* 079-05/06: holdings-only spacing, aligned with operation page. */
+#holdingspage{display:flow-root;padding-top:18px}
+#holdingspage[hidden]{display:none!important}
+#holdingspage h2{margin:12px 0 4px}
+#holdingspage .masteryears{margin:4px 0}
+#holdingspage .holdingsCount{margin:8px 0 12px}
