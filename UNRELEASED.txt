@@ -1,1 +1,2 @@
-WORK IN PROGRESS - DO NOT DEPLOY. 216 core runs completed; D1 108 exact, D2 64 research metrics exact, reverse order 216 exact. UI browser verification blocked by ERR_BLOCKED_BY_ADMINISTRATOR. Remaining: C/F focused tests, single runs, complete signal integration, settings migration/restore, comparison UI, PWA, architecture documentation and full release gates. Not a release.
+1.6.32 — 062 navigation and page reorganization; candidate for iPhone verification.
+72/72 engine result hashes matched v1.6.31 baseline; eight protected engine hashes unchanged. JS syntax and static HTML checks passed. Menu normalization compatibility checked in Node. Browser integration, IndexedDB roundtrip, performance and iPhone/PWA behavior pending. Prior RG open items remain open.

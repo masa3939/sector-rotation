@@ -7,3 +7,7 @@ function appDefault(k){return managedDefaults[k]}
 function defaultSignal(key,suffix){let saved=defaultTest?null:defaultRead(key);return Object.fromEntries(['US','JP'].map(m=>{let k=m.toLowerCase()+suffix,v=saved?.[m];return [m,defaultValid(defaultSpecs.find(s=>s[0]===k),v)?v:suffix==='R'&&v===11?10:appDefault(k)]}))}
 function defaultSaveUser(k,v){if(!defaultTest)localStorage.setItem(k,v)}
 function defaultTheme(){return defaultTest?appDefault('theme'):localStorage.getItem('sr125-theme')||appDefault('theme')}
+
+// 050: saved defaults are independent of the startup snapshot.
+function savedAppDefaults(){return defaultNormalize(defaultRead('appDefaults')?.values)}
+function mergeBackupDefaults(raw,warnings){if(raw===undefined)return null;if(!raw||raw.version!==1||!raw.values||typeof raw.values!=='object'||Array.isArray(raw.values)){warnings.push('管理者初期値：未対応または不正な形式');return null}let values=savedAppDefaults();for(const spec of defaultSpecs){let k=spec[0];if(!Object.hasOwn(raw.values,k))continue;if(defaultValid(spec,raw.values[k]))values[k]=raw.values[k];else warnings.push('管理者初期値：'+spec[1]);}return {version:1,values};}

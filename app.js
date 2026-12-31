@@ -6,7 +6,7 @@ function startupFinish(error){
   $('startupTiming').textContent=startupTimes.join('\n')+'\n合計：'+Math.round(startupLast)+' ms（GitHub更新を除く）';
   console.info($('startupTiming').textContent);
   if(error){document.documentElement.dataset.startup='error';$('startupStatus').textContent='起動に失敗しました：'+error.message+'\nアプリを再起動してください。';return;}
-  $('analysispage').inert=false;$('settingspage').inert=false;$('startupStatus').hidden=true;delete document.documentElement.dataset.startup;
+  $('analysispage').inert=false;$('settingspage').inert=false;$('startupStatus').hidden=true;delete document.documentElement.dataset.startup;navigationMount();
 }
 applyTheme(defaultTheme());
 document.querySelectorAll('.colorpick').forEach(b=>b.onclick=()=>{if(document.documentElement.dataset.startup)return;applyTheme(b.dataset.color,true)});
