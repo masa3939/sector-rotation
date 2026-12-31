@@ -140,3 +140,11 @@ progress::-moz-progress-bar{background:var(--ui-progress-color);border-radius:8p
 /* 058: shared compact controls also in dynamically rendered chart actions. */
 .simLegendActions{flex-wrap:wrap}
 .simLegendActions .uiSelectAction{width:auto;max-width:100%;flex:0 0 auto}
+
+/* 058-08 shared confirmation */
+html.appConfirmOpen,html.appConfirmOpen body{overflow:hidden;overscroll-behavior:none}
+#appConfirmDialog{box-sizing:border-box;width:85%;max-width:340px;max-height:85dvh;overflow:auto;margin:auto;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--fg);text-align:center;box-shadow:0 12px 40px #0005}
+#appConfirmDialog[open]{animation:appConfirmIn .15s ease-out}#appConfirmDialog::backdrop{background:#0008}
+#appConfirmIcon{font-size:30px;color:var(--accent);font-weight:bold}#appConfirmTitle{font-size:var(--fs-heading);margin:10px 0}#appConfirmMessage{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--fs-body);margin:12px 0 20px}
+.appConfirmActions{display:flex;gap:8px}.appConfirmActions button{flex:1;min-width:0;margin:0;padding:10px 4px;border-radius:8px;background:var(--btn);color:var(--fg)}#appConfirmYes{background:var(--accent);color:var(--bg)}#appConfirmDialog[data-danger="true"] #appConfirmYes{background:#b83c3c;color:white}#appConfirmDialog[data-danger="true"] #appConfirmIcon{color:#dc6262}
+@keyframes appConfirmIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){#appConfirmDialog[open]{animation:none}}

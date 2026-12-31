@@ -5,8 +5,8 @@ function actionDone(id,label='完了'){actionFeedback(id,label)}
 function actionFail(id){actionFeedback(id,'失敗',true)}
 function actionResult(id,ok,label){if(ok)actionDone(id,label);else actionFail(id)}
 const actionIds=['menuSave','menuReset','masterSave','masterReset','masterImport','masterExport','qualityFileButton','qualityExport','qualityImport','virtualSimRun','btRun','btApply','btJson','btCsv','btCopy','btDeleteTemplate','btClearTemplate','refresh','refreshHistorical','refreshJP','refreshJPDaily','connect','saveConnection','forget','snapshotCreate','snapshotRestore','reset','csvRun','backupRun','backupRestore','csvCopy'];
-for(const id of actionIds){const b=$(id);if(b)b.classList.add('actionButton')}
-for(const id of ['btRun','virtualSimRun','masterSave','menuSave','btApply','qualityFileButton','refresh','refreshHistorical','refreshJP','refreshJPDaily','connect','saveConnection'])$(id)?.classList.add('actionPrimary');
+const primaryActionIds=new Set(['btRun','virtualSimRun','masterSave','menuSave','btApply','qualityFileButton','refresh','refreshHistorical','refreshJP','refreshJPDaily','connect','saveConnection']);
+for(const id of actionIds){const b=$(id);if(b)uiActionButton(b,primaryActionIds.has(id))}
 // Preserve existing guards and disabled state; clear stale feedback on a new permitted click.
 document.addEventListener('click',e=>{const b=e.target.closest('button.actionButton');if(!b||b.disabled)return;clearTimeout(actionTimers.get(b));delete b.dataset.actionState;delete b.dataset.actionLabel;},true);
 
