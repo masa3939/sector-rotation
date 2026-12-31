@@ -256,8 +256,8 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 .market68Label strong{font-size:17px;line-height:1.2;}
 
 /* 070-01: centered operation cards and standard market tabs. */
-#operationpage #signalMarkets.rasrTabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 19px 16px;padding:0;}
-#operationpage #signalMarkets.rasrTabs button{height:36px;padding:0;font-size:14px;border-bottom-width:2px;min-width:0;}
+#operationpage #signalMarkets.rasrTabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 19px 12px;padding:0;}
+#operationpage #signalMarkets.rasrTabs button{height:36px;min-height:36px;padding:0;font-size:14px;border-bottom-width:2px;min-width:0;position:relative;}
 #operationpage .signalFrame,#operationpage .signalFrame.flow68{padding-inline:19px;}
 #virtualSignal{touch-action:pan-y;min-width:0;}
 #operationpage{overflow-x:clip;}
@@ -305,3 +305,6 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #navTradingRules .modelCard74>small{display:block;text-align:right;color:var(--muted);font-size:var(--fs-caption);}
 /* First visible research section, including custom menu visibility/order. */
 #analysispage>section.analysisblock:not([hidden]):not(section.analysisblock:not([hidden])~section.analysisblock){margin-top:0;}
+
+/* 075-01: retain a 44px hit area without increasing the visual tab height. */
+#operationpage #signalMarkets.rasrTabs button::before{content:"";position:absolute;inset:-4px 0;pointer-events:auto;}

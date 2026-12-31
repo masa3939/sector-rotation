@@ -17,3 +17,5 @@ v1.6.40 / 070-01: standard market tabs, symmetric card gutters, swipe and per-ma
 1.6.43 / 073-01–07: tap 400ms; standard model tabs, overview relocation, settings labels and explanatory display removal.
 
 1.6.44 / 074-01–05: common page start, navigation icons, dashboard date and typography, unified model explanations and live conditions.
+
+1.6.45 / 075-01: operation market tab visual height 36px, 44px hit area, 12px lower gap.
