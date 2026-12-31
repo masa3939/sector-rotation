@@ -200,3 +200,7 @@ html[data-theme="black"] .rasrSubBody select{background:#282828}
 #operationpage .swipeHint77Motion.play77{animation:swipe77 1s ease-in-out 2;}
 @keyframes swipe77{0%,100%{transform:translateX(0)}55%{transform:translateX(var(--swipe77))}}
 @media(prefers-reduced-motion:reduce){#operationpage .swipeHint77Motion.play77{animation:none}}
+
+/* 079-10: operation trade cards only; fixed white base and 17% wave. */
+#operationpage .signalItem.sell{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20165%20142%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%20116%20C50%2055%2085%20150%20165%2076%20V142%20H0Z%22%20fill%3D%22%23327db8%22%20fill-opacity%3D%22.17%22%2F%3E%3C%2Fsvg%3E");background-size:100% 100%;background-repeat:no-repeat;background-position:center;}
+#operationpage .signalItem.buy{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20165%20142%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%20116%20C50%2055%2085%20150%20165%2076%20V142%20H0Z%22%20fill%3D%22%23c84949%22%20fill-opacity%3D%22.17%22%2F%3E%3C%2Fsvg%3E");background-size:100% 100%;background-repeat:no-repeat;background-position:center;}
