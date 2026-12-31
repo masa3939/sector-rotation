@@ -280,3 +280,28 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #operationpage #signalMarkets.rasrTabs.moving72::after{transition:transform var(--duration72,280ms) var(--easing73,cubic-bezier(.2,.75,.25,1));}
 
 #navTradingRules .modelTabs73{grid-template-columns:repeat(3,minmax(0,1fr));}
+
+/* 074: common page start, dashboard typography and model descriptions. */
+#operationpage,#dashboardpage,#analysispage,#settingspage{display:flow-root;padding-top:18px;}
+#operationpage[hidden],#dashboardpage[hidden],#analysispage[hidden],#settingspage[hidden]{display:none!important;}
+:is(#analysispage,#settingspage)>section.analysisblock:first-of-type{margin-top:0;}
+#dashboardpage>.dashCard:first-child{margin-top:0;}
+#operationpage.qsStrategy{padding-top:18px;}
+#operationpage #signalSection{padding-top:0;margin-top:0;}
+#operationpage #signalMarkets.rasrTabs{margin-top:0;}
+.dashHead74{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px;}
+#dashboardpage .dashHead74 h2{margin:0;flex:none;}
+.dashHead74 .dashDate{text-align:right;font-size:11px;overflow-wrap:anywhere;min-width:0;}
+#dashboardpage .dashMarketTitle,#dashboardpage .dashDaily b{font-size:14px;}
+#navTradingRules .modelHeading74{margin:14px 0 8px;font-size:var(--fs-subheading);}
+#navTradingRules .modelExplain74,#navTradingRules .modelCard74{padding:12px;border:1px solid var(--border2);border-radius:10px;margin:0 0 10px;}
+#navTradingRules .modelExplain74{background:var(--btn);}
+#navTradingRules .modelExplain74 strong,#navTradingRules .modelCard74 header b{color:var(--accent);}
+#navTradingRules .modelExplain74 p{font-size:var(--fs-body);line-height:1.6;margin:6px 0 0;}
+#navTradingRules .modelExplain74 hr{border:0;border-top:1px solid var(--border);margin:12px 0;}
+#navTradingRules .modelCard74 header{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:8px;}
+#navTradingRules .modelRow74{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:7px 0;font-size:var(--fs-body);}
+#navTradingRules .modelRow74>span:last-child{text-align:right;}
+#navTradingRules .modelCard74>small{display:block;text-align:right;color:var(--muted);font-size:var(--fs-caption);}
+/* First visible research section, including custom menu visibility/order. */
+#analysispage>section.analysisblock:not([hidden]):not(section.analysisblock:not([hidden])~section.analysisblock){margin-top:0;}
