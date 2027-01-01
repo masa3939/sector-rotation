@@ -199,7 +199,7 @@ html[data-theme^=light] #dashboardpage{--sg:#00865e;--sr:#c43838;--sy:#886800;--
 #navTradingRules>.rasrSubBody{padding:0;background:transparent;}
 #operationpage .signalFrame{border:0;border-radius:0;padding:0;background:transparent;box-shadow:none;}
 #operationpage .signalItem{margin-bottom:8px;}
-#operationpage.qsStrategy .signalFrame{border:0;padding:0;border-radius:0;}
+#operationpage.qsStrategy .signalFrame{border:0;padding:0 19px;border-radius:0;}
 #operationpage.qsStrategy .signalItem{margin:8px 0;}
 /* 065 floating navigation and shared dialogs */
 #fixedNav{left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);height:56px;padding:0 4px;border-radius:28px;border:1px solid var(--border2);background:var(--card);box-shadow:0 4px 18px #0003;align-items:center;}
@@ -316,9 +316,9 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #info65Dialog header b[tabindex="-1"]:focus{outline:none;}
 
 /* 079-03: shared year navigation, presentation only. */
-#blockbody7 .masteryears,#holdingspage .masteryears{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0}
-#blockbody7 .masteryears output,#holdingspage .masteryears output{font-size:16px;font-weight:700;min-width:64px;text-align:center;color:var(--fg)}
-#blockbody7 .masteryears button,#holdingspage .masteryears button{box-sizing:border-box;width:44px;min-width:44px;height:44px;min-height:44px;flex:0 0 44px;padding:0;margin:0;border:0;background:transparent;font-size:24px;color:var(--fg)}
+#blockbody7 .masteryears,#holdingspage .masteryears,#operationpage .signalYear58{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0}
+#blockbody7 .masteryears output,#holdingspage .masteryears output,#operationpage .signalYear58 output{font-size:16px;font-weight:700;min-width:64px;text-align:center;color:var(--fg)}
+#blockbody7 .masteryears button,#holdingspage .masteryears button,#operationpage .signalYear58 button{box-sizing:border-box;width:44px;min-width:44px;height:44px;min-height:44px;flex:0 0 44px;padding:0;margin:0;border:0;background:transparent;font-size:24px;color:var(--fg)}
 
 /* 079-05/06: holdings-only spacing, aligned with operation page. */
 #holdingspage{display:flow-root;padding-top:18px}
@@ -340,4 +340,4 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #operationpage .operationHeading{display:flex;align-items:center;min-height:44px;margin:0}
 #operationpage .operationHeading h2{border:0;padding:0;font-size:16px;margin:0;white-space:nowrap}
 
-.operationHeading{justify-content:space-between;gap:8px}.signalYear58{display:flex;align-items:center;gap:8px}.signalYear58 output{font-variant-numeric:tabular-nums;white-space:nowrap}.signalNote58,.holdingsCount58{display:flex;align-items:center;justify-content:space-between;gap:6px}.signalNote58 button{font-size:11px;padding:4px 8px}.holdingsRef58{font-size:11px;color:var(--muted)}
+.operationHeading{justify-content:space-between;gap:8px}#operationpage .operationHeading .signalYear58{margin:0;gap:4px;justify-content:flex-end;flex:0 0 auto}#operationpage .signalYear58 output{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}.signalNote58,.holdingsCount58{display:flex;align-items:center;justify-content:space-between;gap:6px}#operationpage .signalNote58{flex-wrap:wrap;margin:4px 0 8px}#operationpage .signalNote58 small{white-space:nowrap}#operationpage .signalNote58 button{font-size:11px;padding:4px 8px;width:auto;min-width:0;flex:0 0 auto;margin:0;white-space:nowrap}#operationpage .signalYear58 button:disabled{opacity:.3}.holdingsRef58{font-size:11px;color:var(--muted)}

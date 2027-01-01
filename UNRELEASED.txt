@@ -45,3 +45,5 @@ v1.6.54 / 079-10: operation sell/buy card wave background, fixed trade colors at
 1.6.57 candidate revision: existing engineSignalTargets reused; 256 target-selection scenarios and holdings merge checks passed. Full integration/browser checks pending.
 
 1.6.58 / 079-17,18: test build; 72 simulation outputs matched, 256 target-selection cases and 7 JP as-of comparisons passed. Browser integration blocked in test environment; iPhone verification pending.
+
+1.6.59 / 079-18-07,08: shared date navigation styling and stable signal card gutter; no trading logic changes.
