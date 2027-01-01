@@ -310,7 +310,7 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #operationpage #signalMarkets.rasrTabs button::before{content:"";position:absolute;inset:-4px 0;pointer-events:auto;}
 /* 078 */
 .modal65 header button:focus:not(:focus-visible){outline:none!important}.modal65 header button{-webkit-tap-highlight-color:transparent}.modal65 header button:focus-visible{outline:2px solid var(--accent)}
-#holdingspage h2{border:0;padding-left:0;font-size:16px;margin:16px 0}#holdingspage .holdingsMarkets{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 12px;padding:0}#holdingspage .holdingsMarkets button{height:36px;min-height:36px;padding:0;font-size:14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);position:relative;min-width:0}#holdingspage .holdingsMarkets button[aria-selected=true]{border-bottom-color:var(--tab-selected,#d5b45c);color:var(--tab-selected,#d5b45c);font-weight:700}#holdingspage .holdingsMarkets button::before{content:"";position:absolute;inset:-4px 0;pointer-events:auto}.holdingsCount,.holdingsStatus{font-size:12px;color:var(--muted)}.holdingsList{border:1px solid var(--border);border-radius:10px;padding:8px}.holdingsRow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}.holdingsRow:last-child{border-bottom:0}.holdingsRow label{flex:1;min-width:0;text-align:left;border-left:3px solid;padding-left:8px}.holdingsRow label small,.holdingsRow label span{display:block;overflow-wrap:anywhere}.holdingsRow input{box-sizing:border-box;width:108px;min-width:108px;text-align:right;font-size:16px;font-variant-numeric:tabular-nums;padding:8px 4px}.holdingsRow input.changed{border-color:var(--accent)}.holdingsRow input.invalid{border-color:#e65e5e}.holdingsSave,.holdingsConfirm>button{width:100%;margin:8px 0}.holdingsSave:not(:disabled){background:var(--accent);color:var(--bg)}
+#holdingspage h2{border:0;padding-left:0;font-size:16px;margin:16px 0}#holdingspage .holdingsMarkets{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 12px;padding:0}#holdingspage .holdingsMarkets button{height:36px;min-height:36px;padding:0;font-size:14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);position:relative;min-width:0}#holdingspage .holdingsMarkets button[aria-selected=true]{border-bottom-color:var(--tab-selected,#d5b45c);color:var(--tab-selected,#d5b45c);font-weight:700}#holdingspage .holdingsMarkets button::before{content:"";position:absolute;inset:-4px 0;pointer-events:auto}.holdingsCount,.holdingsStatus{font-size:12px;color:var(--muted)}.holdingsList{border:1px solid var(--border);border-radius:10px;padding:8px}.holdingsRow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}.holdingsRow:last-child{border-bottom:0}.holdingsRow label{flex:1;min-width:0;text-align:left;border-left:3px solid;padding-left:8px}.holdingsRow label small,.holdingsRow label span{display:block;overflow-wrap:anywhere}.holdingsRow input{box-sizing:border-box;width:108px;min-width:108px;text-align:right;font-size:16px;font-variant-numeric:tabular-nums;padding:8px 4px}.holdingsRow input.changed{border-color:var(--accent)}.holdingsRow input.invalid{border-color:#e65e5e}.holdingsSave,.holdingsConfirm>button{width:100%;margin:8px 0}
 
 /* 079-01: initial dialog focus is the heading, not the close button. */
 #info65Dialog header b[tabindex="-1"]:focus{outline:none;}
@@ -358,6 +358,16 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #holdingspage .holdingsQty button{color:var(--accent);border-color:var(--accent)}
 #holdingspage .holdingsActions61{display:flex;flex-wrap:nowrap;gap:8px}
 #holdingspage .holdingsActions61 button{flex:1 1 0;width:0;min-width:0;height:40px;margin:0;border-radius:8px}
-#holdingspage .holdingsActions61 .holdingsClear{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-#holdingspage .holdingsActions61 .holdingsSave{background:var(--accent)!important;color:var(--bg)!important;border:1px solid var(--accent)}
+
+
 #appConfirmIcon[hidden]{display:none!important}
+
+/* 079-32–34 */
+#holdingspage .holdingsActions61 button.actionButton{height:auto;min-height:40px;padding:9px 12px;}
+#operationpage button[data-settle].actionButton{min-height:40px;padding:9px 12px;border-radius:8px;}
+#settingspage>section.settingsblock:not(.collapsed){box-shadow:inset 0 0 0 1px var(--border2);overflow:hidden;}
+#settingspage>section.settingsblock:not(.collapsed)>h2.sectionheading{box-shadow:inset 0 -1px var(--sectionrule);}
+.rasrFormalName{text-align:center;margin:12px 0 14px;color:var(--fg);line-height:1.5;}
+.rasrFormalName strong,.rasrFormalName small{display:block;}
+.rasrFormalName strong{font-size:var(--fs-body);font-weight:700;}
+.rasrFormalName small{font-size:var(--fs-caption);color:var(--muted);margin-top:4px;}
