@@ -392,3 +392,22 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #operationpage .signalCopy79 svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
 #operationpage .signalCopy79 svg:nth-child(2),#operationpage .signalCopy79[data-copied] svg:first-child{display:none;}
 #operationpage .signalCopy79[data-copied] svg:nth-child(2){display:block;}
+
+/* 079-38: dashboard presentation aligned with holdings; scoped to dashboard. */
+#dashboardpage{margin-inline:0;padding-top:6px;}
+#dashboardpage .dashSectionHead66{font-size:16px;font-weight:700;color:var(--fg);border:0;padding:0;margin:16px 0 8px;line-height:1.4;}
+#dashboardpage>.dashSectionHead66:first-child{margin-top:0;min-height:36px;align-items:center;}
+#dashboardpage .dashSectionHead66 h2{font-size:16px;font-weight:700;border:0;padding:0;margin:0;}
+#dashboardpage .dashCard{background:transparent;border:1px solid var(--border);border-radius:10px;padding:8px;margin:0 0 12px;}
+#dashboardpage #dashGraph,#dashboardpage #dashReturnChart{background:var(--card);border-radius:8px;overflow:hidden;}
+#dashboardpage #dashPeriods{gap:0;margin:0 0 10px;}
+#dashboardpage #dashPeriods button{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);min-height:36px;padding:0;font-size:13px;}
+#dashboardpage #dashPeriods button.on{color:var(--tab-selected,var(--accent));border-bottom-color:var(--tab-selected,var(--accent));font-weight:700;}
+#dashboardpage .dashSector{gap:6px;align-items:stretch;}
+#dashboardpage .dashSectorStripe66{width:3px;flex:0 0 3px;align-self:stretch;}
+#dashboardpage .dashTable th,#dashboardpage .dashTable td{padding:8px 2px;}
+#dashboardpage .dashTable tbody tr:last-child td{border-bottom:0;}
+#dashboardpage .dashTable th:nth-child(2){width:84px!important;}
+#dashboardpage .dashHistory{margin-top:10px;padding-top:8px;}
+#dashboardpage .dashMarketTitle{font-size:16px;}
+#dashboardpage .dashDaily b{font-size:18px;}
