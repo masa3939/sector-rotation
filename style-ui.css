@@ -221,7 +221,7 @@ html[data-theme^=light] #dashboardpage{--sg:#00865e;--sr:#c43838;--sy:#886800;--
 /* 067 */
 #virtualSignal button.info65{pointer-events:auto;}
 @supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))){html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav{background:color-mix(in srgb,var(--card) 60%,transparent);}}
-html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav button{color:#eee;}html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav button[aria-current=page]{color:#80baff;}
+html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav button{color:#eee;}html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav button[aria-current=page]{color:var(--blue);}
 .modal65{width:80vw;max-width:720px;max-height:80dvh;margin:auto;padding:0 10px 10px;font-size:85%;--fs-body:12px;--fs-caption:10px;--fs-note:10px;--fs-emphasis:13px;--fs-subheading:13px;--ui-detail-padding:8px;}
 .modal65 header button{width:44px;height:44px;flex:none;border:0!important;background:transparent!important;box-shadow:none!important;font-size:20px;padding:0;}.modal65 .stockpanel{padding:8px;}.modal65 .stockrow{grid-template-columns:minmax(0,1fr) 35px 53px 10px;gap:3px;}.modal65 .stockpanelhead{gap:3px;}.modal65 .stockpanel h3{overflow-wrap:anywhere;}.modal65 .closepanel{background:transparent;border:0;}.modal65 .diffgrid{gap:4px;}.modal65 .diffgrid b{font-size:14px;}
 .dashDivider{border:0;border-top:1px solid var(--border);margin:14px 0;}.dashSector{display:flex;align-items:center;gap:3px;}.dashSector .rankmark{width:15px;height:15px;flex:none;}.dashSector>span{min-width:0;}.dashTable .dashChevron{width:12px!important;color:var(--muted);font-size:17px;text-align:center!important;}.dashTable tbody tr:active{background:var(--sel);}.dashTable tbody tr:focus-visible{outline:1px solid var(--accent);}.dashTable th:nth-child(2){width:84px!important;}#dashReturnLegend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0 12px;font-size:10px;}#dashReturnLegend span{display:flex;align-items:center;gap:4px;}#dashReturnLegend i{width:12px;height:3px;flex:none;}#dashReturnChart svg{width:100%;height:auto;}#dashReturnPoint{display:block;overflow-wrap:anywhere;}#dashReturns .dashTable th:nth-child(4){width:65px;}
@@ -439,3 +439,6 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #dashboardpage .dashSectionHead66 h2.replayTitle72,#dashboardpage .replayTitle72{font-size:12px;line-height:1.25;font-weight:700;color:var(--accent)}
 html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #dashboardpage .dashSectionHead66 h2.replayTitle72,html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #dashboardpage .replayTitle72{color:var(--muted)}
 #dashSelect69 .legend{margin:8px 0}
+
+/* 079-54-01: fixed 3D plot background only. */
+#canvas69{background:#F0F2F5}

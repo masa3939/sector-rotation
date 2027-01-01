@@ -67,3 +67,7 @@ v1.6.72 / 079-52-01–04: replay interpolation, play controls, compact themed he
 ## 1.6.73
 - 079-52-05: 4子見出し12px統一。
 - 079-53-01〜07: ブラック補助枠、暗色見出し、3D平面色、初期視点35/17、ARRG初期選択参照、選択ボタン、W4固定。実機確認待ち。
+
+## 1.6.74
+- 079-54-01: fixed 3D plot palette and 1px grid / 1.4px strength axis.
+- 079-54-02: dark theme blue/accent yellow; fixed navigation, stock tabs and simulator emphasis aligned. Semantic colors unchanged.
