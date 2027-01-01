@@ -35,3 +35,5 @@ v1.6.50 / 079-02, 079-03: holdings market tabs and heading; shared year navigati
 1.6.53 / 079-09: align holdings market tab horizontal position with operation; holdings-only CSS; device verification pending.
 
 v1.6.54 / 079-10: operation sell/buy card wave background, fixed trade colors at 17% opacity; presentation only; device verification pending.
+
+1.6.55 / 079-15: annual holdings master adds SPY / 1306 as final row; existing storage, backup and trade logic unchanged. Device verification pending.
