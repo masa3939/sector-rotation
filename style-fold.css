@@ -69,3 +69,12 @@ html[data-theme^="light"] :is(#signalSettings,#navOperationSettings,#navTradingR
 :is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .connector{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 :is(#signalSettings,#navOperationSettings,#navTradingRules) .rasrDiagram .trend{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .rasrSignalDates{display:block;margin:4px 0 10px}
+
+/* 079-33-02: master child headings follow operation settings; nested details untouched. */
+#blockbody7>details{border:1px solid var(--border2);border-radius:var(--ui-group-radius);overflow:hidden;margin:var(--ui-group-gap) 0;padding:0;background:var(--card)}
+#blockbody7>details>summary{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 32px 10px 10px!important;background:var(--btn);color:var(--fg);font-size:var(--fs-body);font-weight:400;line-height:inherit;list-style:none;cursor:pointer}
+#blockbody7>details>summary::after{right:12px!important}
+#blockbody7>details>.foldNativeBody{padding:10px;background:var(--card)}
+html[data-theme="black"] #blockbody7>details>summary{background:#282828}
+html[data-theme="black"] #blockbody7>details>.foldNativeBody{background:#191919}
+.analysisblock #blockbody7>details[open]{border-color:var(--border2)!important}
