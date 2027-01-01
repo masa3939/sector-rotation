@@ -385,3 +385,10 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #holdingspage .holdingsCount{margin:0 0 12px;}
 #holdingspage .holdingsCount58{align-items:flex-start;}
 @media(max-width:360px){#operationpage .operationHeading .signalYear58{width:164px;}#operationpage .signalNote58{grid-template-columns:minmax(0,1fr) 164px;min-height:40px;}}
+
+/* 079-37: inline ticker clipboard action */
+#operationpage .signalTicker79{display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle;gap:2px;max-width:100%;}
+#operationpage .signalName button.signalCopy79{display:inline-grid;place-items:center;width:30px!important;min-width:30px!important;height:32px!important;min-height:32px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--accent)!important;flex:none;touch-action:manipulation;}
+#operationpage .signalCopy79 svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
+#operationpage .signalCopy79 svg:nth-child(2),#operationpage .signalCopy79[data-copied] svg:first-child{display:none;}
+#operationpage .signalCopy79[data-copied] svg:nth-child(2){display:block;}
