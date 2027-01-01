@@ -47,3 +47,5 @@ v1.6.54 / 079-10: operation sell/buy card wave background, fixed trade colors at
 1.6.58 / 079-17,18: test build; 72 simulation outputs matched, 256 target-selection cases and 7 JP as-of comparisons passed. Browser integration blocked in test environment; iPhone verification pending.
 
 1.6.59 / 079-18-07,08: shared date navigation styling and stable signal card gutter; no trading logic changes.
+
+1.6.60: 079-19〜25: 日付欄高さ固定、保有保存共通進捗、入力16px、売買カード保有数制限撤廃、追加資金白背景、指黄色、保有数量±。既存購入優先順位と候補外順位補完を維持。
