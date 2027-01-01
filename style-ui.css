@@ -371,3 +371,17 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 .rasrFormalName strong,.rasrFormalName small{display:block;}
 .rasrFormalName strong{font-size:var(--fs-body);font-weight:700;}
 .rasrFormalName small{font-size:var(--fs-caption);color:var(--muted);margin-top:4px;}
+
+/* 079-35/36: compact operation and holdings headers, preserve date slot. */
+#operationpage.qsStrategy,#holdingspage{padding-top:6px;}
+#operationpage #signalSection{border-top:0;}
+#operationpage #signalMarkets.rasrTabs,#holdingspage .holdingsMarkets{margin-bottom:2px;}
+#operationpage .operationHeading,#operationpage .signalNote58{display:grid;grid-template-columns:minmax(0,1fr) max-content;column-gap:4px;}
+#operationpage .operationHeading .signalYear58{width:180px;justify-content:center;}
+#operationpage .signalNote58{grid-template-columns:minmax(0,1fr) 180px;min-height:30px;margin:0 0 2px;}
+#operationpage .signalNote58 small{padding-left:19px;line-height:1.2;font-size:11px;}
+#operationpage .signalNote58 button{justify-self:center;}
+#operationpage.qsStrategy .signalFrame > .signalItem:first-child{margin-top:2px;}
+#holdingspage .holdingsCount{margin:0 0 12px;}
+#holdingspage .holdingsCount58{align-items:flex-start;}
+@media(max-width:360px){#operationpage .operationHeading .signalYear58{width:164px;}#operationpage .signalNote58{grid-template-columns:minmax(0,1fr) 164px;min-height:40px;}}
