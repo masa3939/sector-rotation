@@ -434,3 +434,8 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 
 /* 079-52: compact analysis replay */
 #dashboardpage .replayTitle72{font-size:12px;line-height:1.25;font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:5px;margin:0;white-space:nowrap}#dashboardpage .replayTitle72:before{content:'';width:3px;height:12px;border-radius:2px;background:var(--accent);flex:none}#dashboardpage .replayHeading72,#dashboardpage .dashMapHead70{display:flex;align-items:center;justify-content:space-between;gap:4px}#dashboardpage .replayHeading72>small:last-child,#dashboardpage #dashGraphMeta{font-size:10px;white-space:nowrap;margin:0}#dashboardpage .replayMap72{position:relative}#dashboardpage #dashView69{position:absolute;right:0;top:0;z-index:2;background:var(--bg);border-radius:3px}#dashboardpage #dashView69 button{font-size:11px;padding:2px 6px;min-height:22px}#dashboardpage .replayTime72{display:flex;align-items:center;gap:8px}#dashboardpage .replayTime72 input{flex:1;min-width:0}#play72{flex:none;width:34px;height:32px;padding:0;color:var(--accent);font-size:15px}#dashboardpage .replaySpeed72{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin:5px 0}
+
+/* 079-52-05 / 079-53: analysis-only headings and controls */
+#dashboardpage .dashSectionHead66 h2.replayTitle72,#dashboardpage .replayTitle72{font-size:12px;line-height:1.25;font-weight:700;color:var(--accent)}
+html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #dashboardpage .dashSectionHead66 h2.replayTitle72,html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #dashboardpage .replayTitle72{color:var(--muted)}
+#dashSelect69 .legend{margin:8px 0}

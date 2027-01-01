@@ -7,9 +7,10 @@ function sector3d69(canvas,rows,index,mode,selection,angle,tilt,sharedScale){
  const p=(x,y,z)=>[w/2+k*(x*ca-y*sa),h/2-k*((x*sa+y*ca)*sb+z*cb)];
  function line(u,v,color,alpha=1,width=1){c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.beginPath();c.moveTo(...u);c.lineTo(...v);c.stroke();c.globalAlpha=1;}
  function poly(points,col,alpha=1){c.globalAlpha=alpha;c.fillStyle=col;c.beginPath();c.moveTo(...points[0]);points.slice(1).forEach(q=>c.lineTo(...q));c.closePath();c.fill();c.globalAlpha=1;}
+ const black=document.documentElement.dataset.theme==='black';
  const current=replaySample72(rows,index);if(!Number.isFinite(current[mode])){c.fillStyle=fg;c.font='13px sans-serif';c.fillText('市場強度のデータ不足',12,20);return;}const z=current[mode]/sz;
- for(const [x0,y0,x1,y1,q] of [[-1,0,0,1,1],[0,0,1,1,2],[-1,-1,0,0,3],[0,-1,1,0,4]])poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(v=>p(...v,z)),css.getPropertyValue('--q'+q).trim(),.65);
- if(tilt!==90)for(const zz of [-1,0,1])for(const n of [-1,0,1]){line(p(n,-1,zz),p(n,1,zz),grid,.18);line(p(-1,n,zz),p(1,n,zz),grid,.18);}
+ for(const [x0,y0,x1,y1,q] of [[-1,0,0,1,1],[0,0,1,1,2],[-1,-1,0,0,3],[0,-1,1,0,4]])poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(v=>p(...v,z)),css.getPropertyValue('--q'+q).trim(),1);
+ if(tilt!==90)for(const zz of [-1,0,1])for(const n of [-1,0,1]){line(p(n,-1,zz),p(n,1,zz),grid,black ? .55 : .18);line(p(-1,n,zz),p(1,n,zz),grid,black ? .55 : .18);}
  line(p(0,0,-1.2),p(0,0,1.2),fg,.55);line(p(-1,0,z),p(1,0,z),fg,.5);line(p(0,-1,z),p(0,1,z),fg,.5);
  const label=(q,text,col)=>{c.fillStyle=col;c.font='11px sans-serif';c.fillText(text,Math.max(2,Math.min(w-c.measureText(text).width-2,q[0]+4)),Math.max(12,Math.min(h-3,q[1]-5)));};
  // Convex quadratic smoothing in 3D; endpoints exact, no future points.
