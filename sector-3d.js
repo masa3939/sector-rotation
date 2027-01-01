@@ -1,13 +1,13 @@
 // 079-50: display-only weekly abstraction, fixed data bounds, view-dependent fit.
 function sector3d69(canvas,rows,index,mode,selection,angle,tilt,sharedScale){
  const w=canvas.clientWidth;if(!w)return;const h=Math.round(w*.88),dpr=Math.min(3,devicePixelRatio||1);canvas.style.height=h+'px';canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const c=canvas.getContext('2d');c.scale(dpr,dpr);
- const css=getComputedStyle(canvas),fg=css.getPropertyValue('--fg').trim(),grid=css.getPropertyValue('--muted').trim(),window=rows.slice(Math.max(0,index-19),index+1),scale=rows.slice(-119);
+ const css=getComputedStyle(canvas),fg=css.getPropertyValue('--fg').trim(),grid=css.getPropertyValue('--muted').trim(),window=Array.from({length:Math.min(20,Math.floor(index)+1)},(_,j)=>replaySample72(rows,index-Math.min(19,Math.floor(index))+j)),scale=rows.slice(-119);
  const {sx,sy}=sharedScale,sz=Math.max(.1,...scale.map(r=>Math.abs(r[mode])).filter(Number.isFinite));
  const a=angle*Math.PI/180,b=tilt*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),sb=Math.sin(b),cb=Math.cos(b),k=Math.min((w-28)/(2*(Math.abs(ca)+Math.abs(sa))),(h-30)/(2*((Math.abs(sa)+Math.abs(ca))*sb+1.2*cb)));
  const p=(x,y,z)=>[w/2+k*(x*ca-y*sa),h/2-k*((x*sa+y*ca)*sb+z*cb)];
  function line(u,v,color,alpha=1,width=1){c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.beginPath();c.moveTo(...u);c.lineTo(...v);c.stroke();c.globalAlpha=1;}
  function poly(points,col,alpha=1){c.globalAlpha=alpha;c.fillStyle=col;c.beginPath();c.moveTo(...points[0]);points.slice(1).forEach(q=>c.lineTo(...q));c.closePath();c.fill();c.globalAlpha=1;}
- const current=rows[index];if(!Number.isFinite(current[mode])){c.fillStyle=fg;c.font='13px sans-serif';c.fillText('市場強度のデータ不足',12,20);return;}const z=current[mode]/sz;
+ const current=replaySample72(rows,index);if(!Number.isFinite(current[mode])){c.fillStyle=fg;c.font='13px sans-serif';c.fillText('市場強度のデータ不足',12,20);return;}const z=current[mode]/sz;
  for(const [x0,y0,x1,y1,q] of [[-1,0,0,1,1],[0,0,1,1,2],[-1,-1,0,0,3],[0,-1,1,0,4]])poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(v=>p(...v,z)),css.getPropertyValue('--q'+q).trim(),.65);
  if(tilt!==90)for(const zz of [-1,0,1])for(const n of [-1,0,1]){line(p(n,-1,zz),p(n,1,zz),grid,.18);line(p(-1,n,zz),p(1,n,zz),grid,.18);}
  line(p(0,0,-1.2),p(0,0,1.2),fg,.55);line(p(-1,0,z),p(1,0,z),fg,.5);line(p(0,-1,z),p(0,1,z),fg,.5);
@@ -25,6 +25,6 @@ function sector3d69(canvas,rows,index,mode,selection,angle,tilt,sharedScale){
  function bound(q){const f=Math.min(1,1/(Math.abs(q[0])||1e-9),1/(Math.abs(q[1])||1e-9));return [q[0]*f,q[1]*f,q[2]];}
 
  S.forEach((s,j)=>{if(!selection.has(s[0]))return;const col=sectorColor(s[0]);let run=[];for(const r of window){const xy=r.xy[j];if(xy&&Number.isFinite(r[mode]))run.push([xy.x/sx,xy.y/sy,r[mode]/sz]);else{drawRun(run,col);run=[];}}drawRun(run,col);if(run.length)label(p(...bound(run.at(-1))),s[1],col);});
- const center=p(0,0,z);c.fillStyle=fg;c.beginPath();c.arc(...center,3.5,0,Math.PI*2);c.fill();label(center,'S&P500',fg);
+ if(tilt<89){const tip=p(0,0,1.2);line([tip[0]-4,tip[1]+7],tip,fg,.8);line([tip[0]+4,tip[1]+7],tip,fg,.8);label([tip[0],tip[1]+12],'市場強度',fg);}const center=p(0,0,z);c.fillStyle=fg;c.beginPath();c.arc(...center,3.5,0,Math.PI*2);c.fill();label(center,'S&P500',fg);
  if(tilt===90)for(const [x,y,t] of [[-.82,.9,'改善中'],[.55,.9,'先導'],[-.82,-.85,'出遅れ'],[.55,-.85,'弱体化']])label(p(x,y,z),t,fg);
 }
