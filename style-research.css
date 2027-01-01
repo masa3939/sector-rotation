@@ -68,7 +68,7 @@ html[data-theme^="light"] #blockbody5,html[data-theme^="light"] #rank{--oppGreen
 :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalItem .vsline:last-child>span{color:var(--trade);font-weight:700;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
 :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalItem .signalQty{gap:3px}
 :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalItem .signalQty button{background:#fff;color:#555;border:1px solid #ccc;border-radius:20px;width:34px;min-height:30px;padding:2px}
-:is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalItem .signalQty input{background:#fff;color:#111;border:0;width:48px;text-align:right;padding:2px;font-variant-numeric:tabular-nums}
+:is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalItem .signalQty input{background:#fff;color:#111;border:1px solid #ccc;width:48px;text-align:right;padding:2px;font-variant-numeric:tabular-nums}
 :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalArrow:before,:is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalArrow:after{display:none}
 :is(#blockbody6,#operationpage,#settingspage .rasrSettingsBody) .signalArrow svg{width:24px;height:24px}
 

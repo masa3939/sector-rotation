@@ -10,7 +10,7 @@ function navigationMount(){
  const operation=document.createElement('div');operation.id='operationpage';
  const analysis=document.createElement('div');analysis.id='dashboardpage';
  const holdings=document.createElement('div');holdings.id='holdingspage';main.insertBefore(holdings,research);holdingsMount(holdings);main.insertBefore(operation,research);main.insertBefore(analysis,research);
- operation.append($('masterSetupNotice'),$('signalSection'));operation.classList.add('qsStrategy');$('signalSection').hidden=false;
+ operation.append($('masterSetupNotice'),$('signalSection'));operation.classList.add('qsStrategy');$('signalSection').hidden=false;const heading=document.createElement('div');heading.className='operationHeading';heading.innerHTML='<h2>売買シグナル</h2>';$('signalMarkets').after(heading);
  const tabs=$('rasrSignalTab').parentNode;tabs.hidden=true;$('rasrSimPanel').hidden=false;
  const body=$('signalSettings').querySelector('.rasrSettingsBody');
  const parts=[...body.children];

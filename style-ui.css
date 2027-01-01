@@ -335,3 +335,7 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 
 /* 079-09: align holdings market tabs with operation (19px minus operation page 2px outset). */
 #holdingspage .holdingsMarkets{margin-inline:17px;}
+
+/* 079-12: align operation heading with holdings heading. */
+#operationpage .operationHeading{display:flex;align-items:center;min-height:44px;margin:0}
+#operationpage .operationHeading h2{border:0;padding:0;font-size:16px;margin:0;white-space:nowrap}
