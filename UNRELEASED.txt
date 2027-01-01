@@ -39,3 +39,7 @@ v1.6.54 / 079-10: operation sell/buy card wave background, fixed trade colors at
 1.6.55 / 079-15: annual holdings master adds SPY / 1306 as final row; existing storage, backup and trade logic unchanged. Device verification pending.
 
 1.6.56 / 079-11,12,14: quantity input border, operation heading, rule and popup wording alignment. Device verification pending.
+
+1.6.57 / 079-16: holdings-linked signal implementation candidate; full regression and device verification pending.
+
+1.6.57 candidate revision: existing engineSignalTargets reused; 256 target-selection scenarios and holdings merge checks passed. Full integration/browser checks pending.
