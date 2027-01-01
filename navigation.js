@@ -1,7 +1,7 @@
 // 062-01 navigation foundation; page bindings are installed in the relocation stage.
 const navigationState={active:'operation',scroll:Object.create(null)};
 let navigationBindings=null;
-function navigationBlocked(){return !!((typeof signalSaving!=='undefined'&&signalSaving)||(typeof appConfirmPending!=='undefined'&&appConfirmPending)||(typeof navigationDataLock!=='undefined'&&navigationDataLock));}
+function navigationBlocked(){return !!((typeof signalBusy70!=='undefined'&&signalBusy70)||(typeof signalSaving!=='undefined'&&signalSaving)||(typeof appConfirmPending!=='undefined'&&appConfirmPending)||(typeof navigationDataLock!=='undefined'&&navigationDataLock));}
 async function navigationSelect(page,bindings){if(!bindings[page]||navigationBlocked()||(typeof foldBusy!=='undefined'&&foldBusy))return false;const old=navigationState.active;if(old===page){window.scrollTo(0,0);return true;}if(old==='holdings'&&!await holdingsLeave())return false;if(navigationState.active!==old)return false;navigationState.scroll[old]=window.scrollY;for(const [key,node] of Object.entries(bindings)){node.hidden=key!==page;node.inert=key!==page;}navigationState.active=page;if(page==='holdings'){holdingsUI.market=signalMarket;holdingsUI.year=signalYear58(signalMarket)||holdingsUI.year;holdingsRefresh();}if(page==='operation')virtualRender();if(page==='analysis'&&dashboardDirty)dashboardRefresh();for(const b of $('fixedNav').querySelectorAll('[data-page]')){if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}window.scrollTo(0,navigationState.scroll[page]||0);return true;}
 function navigationBind(bindings){navigationBindings=bindings;if(!['operation','holdings','analysis','research','settings'].every(k=>bindings[k]))throw Error('Navigation page missing');for(const [key,node] of Object.entries(bindings)){node.hidden=key!==navigationState.active;node.inert=key!==navigationState.active;}for(const b of $('fixedNav').querySelectorAll('[data-page]'))b.onclick=()=>navigationSelect(b.dataset.page,bindings);$('fixedNav').hidden=false;document.documentElement.classList.add('fixedNavReady');}
 // Preserve original research DOM and IDs; move existing nodes, never clone controls.
@@ -30,6 +30,8 @@ function navigationMount(){
  $('settings').hidden=true;
  // Dashboard population is a separate stage (062-03).
  dashboardMount(analysis); dashboardRefresh();
+ for(const [page,label] of [[research,'開発'],[settings,'設定']]){const head=document.createElement('div');head.className='pageHeading68';const h=document.createElement('h2');h.textContent=label;head.append(h);page.prepend(head);}
+ for(const head of [heading,holdings.querySelector('.holdingsHeading'),analysis.querySelector('.dashHead74')])head.classList.add('pageHeading68');
  const viewport=window.visualViewport; if(viewport){const keyboard=()=>{const focused=document.activeElement;document.documentElement.classList.toggle('navKeyboard',!!focused?.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea')&&window.innerHeight-viewport.height>120);};viewport.addEventListener('resize',keyboard);keyboard();document.addEventListener('focusin',keyboard);document.addEventListener('focusout',()=>requestAnimationFrame(keyboard));}
  navigationBind({operation,holdings,analysis,research,settings});signalHint77(true);
 }

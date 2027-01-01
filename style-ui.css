@@ -415,3 +415,16 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 /* 079-40: matching heading slots above market tabs. */
 #holdingspage .holdingsHeading{min-height:44px;}
 #operationpage #signalMarkets.rasrTabs,#holdingspage .holdingsMarkets{margin-top:0;}
+
+/* 079-45–48: shared first heading and market metadata. */
+#operationpage.qsStrategy,#holdingspage,#dashboardpage,#analysispage,#settingspage{padding-top:6px;}
+#operationpage .operationHeading{padding-inline:2px;}
+:is(#operationpage,#holdingspage,#dashboardpage,#analysispage,#settingspage) .pageHeading68{min-height:44px;align-items:center;margin:0;}
+#dashboardpage>.pageHeading68:first-child{min-height:44px;margin:0;}
+:is(#analysispage,#settingspage)>.pageHeading68{display:flex;}
+:is(#operationpage,#holdingspage,#dashboardpage,#analysispage,#settingspage) .pageHeading68 h2{font-size:16px;font-weight:700;line-height:1.4;color:var(--fg);border:0;padding:0;margin:0;}
+#dashboardpage>.pageHeading68+section.dashCard{margin-top:0;}
+#operationpage .signalNote58{align-items:start;padding-inline:2px;}
+#operationpage .signalNote58 small,#holdingspage .holdingsCount,#holdingspage .holdingsRef58{font-size:12px;line-height:1.4;color:var(--muted);font-weight:400;}
+#operationpage .signalNote58 small{padding-left:0;white-space:normal;}
+#operationpage .signalNote58 button{align-self:start;}
