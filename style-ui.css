@@ -339,3 +339,5 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 /* 079-12: align operation heading with holdings heading. */
 #operationpage .operationHeading{display:flex;align-items:center;min-height:44px;margin:0}
 #operationpage .operationHeading h2{border:0;padding:0;font-size:16px;margin:0;white-space:nowrap}
+
+.operationHeading{justify-content:space-between;gap:8px}.signalYear58{display:flex;align-items:center;gap:8px}.signalYear58 output{font-variant-numeric:tabular-nums;white-space:nowrap}.signalNote58,.holdingsCount58{display:flex;align-items:center;justify-content:space-between;gap:6px}.signalNote58 button{font-size:11px;padding:4px 8px}.holdingsRef58{font-size:11px;color:var(--muted)}
