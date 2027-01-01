@@ -441,4 +441,12 @@ html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #dashb
 #dashSelect69 .legend{margin:8px 0}
 
 /* 079-54-01: fixed 3D plot background only. */
-#canvas69{background:#F0F2F5}
+#canvas69{background:transparent}
+
+/* 079-55: shared plot background bounds, inline view tabs and speed control */
+#dashboardpage .dashMapHead70{justify-content:flex-start;gap:4px}
+#dashboardpage #dashView69{position:static;flex:none;background:transparent;z-index:auto}
+#dashboardpage #dashView69 .replayTabs69{gap:2px}
+#dashboardpage #dashView69 button{padding:2px 3px;min-width:24px}
+#dashboardpage #dashGraphMeta{margin-left:auto;text-align:right;font-family:inherit;font-weight:400;line-height:normal;color:var(--muted)}
+#dashboardpage #speed72{flex:none;width:40px;height:32px;padding:0;color:var(--accent);font-size:12px;border-color:var(--accent)}

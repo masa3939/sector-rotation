@@ -71,3 +71,5 @@ v1.6.72 / 079-52-01–04: replay interpolation, play controls, compact themed he
 ## 1.6.74
 - 079-54-01: fixed 3D plot palette and 1px grid / 1.4px strength axis.
 - 079-54-02: dark theme blue/accent yellow; fixed navigation, stock tabs and simulator emphasis aligned. Semantic colors unchanged.
+
+v1.6.75 / 079-55-01–04: 3D background uses 2D plot bounds; inline view tabs, regular metadata font, cycling playback speed button. Device verification pending.
