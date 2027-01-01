@@ -31,7 +31,7 @@ function navigationMount(){
  // Dashboard population is a separate stage (062-03).
  dashboardMount(analysis); dashboardRefresh();
  for(const [page,label] of [[research,'開発'],[settings,'設定']]){const head=document.createElement('div');head.className='pageHeading68';const h=document.createElement('h2');h.textContent=label;head.append(h);page.prepend(head);}
- for(const head of [heading,holdings.querySelector('.holdingsHeading'),analysis.querySelector('.dashHead74')])head.classList.add('pageHeading68');
+ for(const head of [heading,holdings.querySelector('.holdingsHeading'),analysis.querySelector('.pageHeading68')])head.classList.add('pageHeading68');
  const viewport=window.visualViewport; if(viewport){const keyboard=()=>{const focused=document.activeElement;document.documentElement.classList.toggle('navKeyboard',!!focused?.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea')&&window.innerHeight-viewport.height>120);};viewport.addEventListener('resize',keyboard);keyboard();document.addEventListener('focusin',keyboard);document.addEventListener('focusout',()=>requestAnimationFrame(keyboard));}
  navigationBind({operation,holdings,analysis,research,settings});signalHint77(true);
 }

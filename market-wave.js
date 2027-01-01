@@ -1,0 +1,3 @@
+// 079-49: read-only causal market strength.
+function marketWave69(ds,prices){const e50=virtualEMA(ds,prices,50),e200=virtualEMA(ds,prices,200),a=[],b=[];function sd(v,i){const w=v.slice(i-252,i);if(w.length!==252||!w.every(Number.isFinite))return NaN;const m=w.reduce((s,x)=>s+x,0)/252;return Math.sqrt(w.reduce((s,x)=>s+(x-m)**2,0)/252);}
+return ds.map((d,i)=>{const p=prices.SPY[d],ok=i>=199&&[p,e50[i],e200[i]].every(x=>Number.isFinite(x)&&x>0);a.push(ok?100*(p/e50[i]-1):NaN);b.push(ok?100*(e50[i]/e200[i]-1):NaN);const sa=i>=252?sd(a,i):NaN,sb=i>=252?sd(b,i):NaN;return {d,state:ok?rasrMarketState(p,e50[i],e200[i]).state:'データ不足',W3:a[i]+b[i],W4:sa>0&&sb>0?(a[i]/sa+b[i]/sb)/2:NaN};});}
