@@ -10,11 +10,11 @@ for(const [id,nameId] of [['masterFile','masterFileName'],['qualityImportFile','
 
 // 058-08: shared asynchronous confirmation; reject overlapping requests.
 let appConfirmPending=false;
-function appConfirm({title,message,confirmLabel,danger=false}){
+function appConfirm({title,message,confirmLabel,danger=false,hideIcon=false}){
  if(appConfirmPending)return Promise.resolve(false);
  const d=$('appConfirmDialog'),previous=document.activeElement;
  $('appConfirmTitle').textContent=title;$('appConfirmMessage').textContent=message;$('appConfirmYes').textContent=confirmLabel;d.dataset.danger=String(danger);
- $('appConfirmIcon').textContent=danger?'⚠':'?';d.returnValue='cancel';
+ $('appConfirmIcon').hidden=hideIcon;$('appConfirmIcon').textContent=danger?'⚠':'?';d.returnValue='cancel';
  return new Promise(resolve=>{appConfirmPending=true;const finish=()=>{appConfirmPending=false;document.documentElement.classList.remove('appConfirmOpen');if(previous?.isConnected)previous.focus({preventScroll:true});resolve(d.returnValue==='yes')};d.addEventListener('close',finish,{once:true});try{d.showModal();document.documentElement.classList.add('appConfirmOpen');$('appConfirmNo').focus()}catch(e){d.removeEventListener('close',finish);appConfirmPending=false;resolve(false)}});
 }
 

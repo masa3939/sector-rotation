@@ -352,3 +352,12 @@ html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #fixedNav bu
 #holdingspage .holdingsQty input.invalid{border-color:#e65e5e}
 #operationpage .signalNote58{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:40px;align-items:center;gap:6px}
 #operationpage .signalNote58 small{white-space:normal;line-height:1.25}
+
+/* 079-28 / 079-30 */
+#holdingspage .holdingsQty input{border-radius:8px}
+#holdingspage .holdingsQty button{color:var(--accent);border-color:var(--accent)}
+#holdingspage .holdingsActions61{display:flex;flex-wrap:nowrap;gap:8px}
+#holdingspage .holdingsActions61 button{flex:1 1 0;width:0;min-width:0;height:40px;margin:0;border-radius:8px}
+#holdingspage .holdingsActions61 .holdingsClear{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+#holdingspage .holdingsActions61 .holdingsSave{background:var(--accent)!important;color:var(--bg)!important;border:1px solid var(--accent)}
+#appConfirmIcon[hidden]{display:none!important}
