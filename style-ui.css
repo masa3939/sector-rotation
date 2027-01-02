@@ -484,4 +484,13 @@ html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #dashb
 
 #dashReturnLegend .legend{display:flex;flex-wrap:wrap;gap:6px 3px;margin:8px 0 12px}
 #dashReturnLegend .legend button{font-size:11px;line-height:1.25;padding:3px 5px;min-height:0;white-space:nowrap;border-radius:4px;color:var(--muted);background:transparent}
-#dashReturnLegend .legend button span{color:var(--muted);margin-right:3px}#dashReturnLegend .legend button.on{color:var(--fg);background:var(--btn);border-color:var(--sector77,var(--border2))}#dashReturnLegend .legend button.on span{color:var(--sector77)}
+#dashReturnLegend .legend button span{color:var(--muted);margin-right:3px}#dashReturnLegend .legend button.on{color:var(--fg);background:var(--btn);border-color:var(--sector77,var(--border2))}#dashReturnLegend .legend button.on span{color:var(--sector77)}/* 079-58-07 / 079-59 / 079-60 */
+#dashboardpage :is(#dashSelect69,#dashReturnLegend) .legend button{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;flex:none;white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+#dashboardpage :is(#dashSelect69,#dashReturnLegend) .legend button span{display:inline-block;flex:none;white-space:nowrap}
+#dashboardpage #dashMini78{pointer-events:auto;cursor:pointer;padding:0;min-height:0;display:block;line-height:0}
+#dashboardpage #dashMini78[hidden],#dashboardpage #miniCanvas78[hidden],#dashboardpage #mini2d81[hidden]{display:none!important}
+#mini2d81 svg{width:100%;height:auto;display:block}
+.mapSwap81{position:absolute;transform-origin:top left;pointer-events:none;z-index:5;overflow:hidden}.mapSwap81>div,.mapSwap81>button{width:100%;height:100%;padding:0;border:0;background:transparent;display:block}.mapSwap81 svg,.mapSwap81 canvas{width:100%;height:auto;display:block}.swapping81>#dashGraph,.swapping81>#dash3d69,.swapping81>#dashMini78{visibility:hidden}
+#dashboardpage .obsHead81{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#dashboardpage .obsDate81{font-family:inherit;font-size:var(--fs-note);font-weight:400;color:var(--muted);line-height:1.25;white-space:nowrap;text-align:right;margin-left:auto;font-variant-numeric:tabular-nums}
+#dashboardpage .obsMeta81{text-align:right;margin:-6px 0 4px;line-height:1.2}#dashboardpage #wave69 .obsMeta81{margin:2px 0 0}#dashboardpage .obsMeta81 small{font-size:10px;color:var(--muted)}
