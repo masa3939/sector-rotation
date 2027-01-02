@@ -1,14 +1,16 @@
 const defaultSpecs=[['usD','米国購入モデル',2,[1,2]],['usE','米国売却モデル',2,[1,2]],['usR','米国保有継続順位',8,[3,4,5,6,7,8,9,10]],['jpD','日本購入モデル',2,[1,2]],['jpE','日本売却モデル',2,[1,2]],['jpR','日本保有継続順位',8,[3,4,5,6,7,8,9,10]],['market','対象市場','US',['US','JP']],['date','開始日','2023-01-04','date'],['usd','米国初期投資額','10000','amount'],['jpy','日本初期投資額','1000000','amount'],['cost','往復取引コスト','0',['0','0.2','0.25','0.5']],['d','購入モデル選択',[1,2],[1,2]],['e','売却モデル選択',[1,2],[1,2]],['ranks','検証順位',[3,4,5,6,7,8,9,10,11],[3,4,5,6,7,8,9,10,11]],['theme','カラーテーマ','black',['black','navy','graphite','light','lightblue','lightpink','lightgreen','lightorange']],['p','騰落率表示期間','1M',['1D','1W','1M','3M','6M','1Y','YTD']],['chart','チャート表示期間','3M',['1D','1W','1M','3M','6M','1Y','YTD']],['sectors','チャート表示セクター',['XLK','XLC','XLY','XLF','XLP'],['XLK','XLC','XLY','XLI','XLF','XLB','XLE','XLV','XLRE','XLP','XLU']],['arrg','ARRG表示セクター',['XLK','XLC','XLY','XLF','XLP'],['XLK','XLC','XLY','XLI','XLF','XLB','XLE','XLV','XLRE','XLP','XLU']],['weeks','ARRG表示週数',6,[1,3,6,12]],['rsom','RSOM表示期間',63,[21,63,126]],['signal','運用・保有表示市場','US',['US','JP']]];
-function defaultRead(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
+function defaultRead(k){try{return JSON.parse(srStorage.getItem(k)||'null')}catch{return null}}
 function defaultValid(s,v){let o=s[3];return Array.isArray(s[2])?Array.isArray(v)&&v.length>0&&new Set(v).size===v.length&&v.every(x=>o.includes(x)):Array.isArray(o)?o.includes(v):o==='date'?typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v:typeof v==='string'&&/^\d{1,10}$/.test(v)&&+v>0}
 function defaultNormalize(raw){return Object.fromEntries(defaultSpecs.map(s=>[s[0],defaultValid(s,raw?.[s[0]])?raw[s[0]]:s[2]]))}
-const managedDefaults=defaultNormalize(defaultRead('appDefaults')?.values),defaultTest=localStorage.getItem('appDefaultsMode')==='app';
+let managedDefaults=defaultNormalize(defaultRead('appDefaults')?.values),defaultTest=srStorage.getItem('appDefaultsMode')==='app';
 function appDefault(k){return managedDefaults[k]}
 function defaultSignal(key,suffix){let saved=defaultTest?null:defaultRead(key);return Object.fromEntries(['US','JP'].map(m=>{let k=m.toLowerCase()+suffix,v=saved?.[m];return [m,defaultValid(defaultSpecs.find(s=>s[0]===k),v)?v:suffix==='R'&&v===11?10:appDefault(k)]}))}
-function defaultSaveUser(k,v){if(!defaultTest)localStorage.setItem(k,v)}
-function defaultDisplayMarket(){const v=defaultTest?null:localStorage.getItem('rasrSignalMarket');return ['US','JP'].includes(v)?v:appDefault('signal')}
-function defaultTheme(){return defaultTest?appDefault('theme'):localStorage.getItem('sr125-theme')||appDefault('theme')}
+function defaultSaveUser(k,v){if(!defaultTest)srStorage.setItem(k,v)}
+function defaultDisplayMarket(){const v=defaultTest?null:srStorage.getItem('rasrSignalMarket');return ['US','JP'].includes(v)?v:appDefault('signal')}
+function defaultTheme(){return defaultTest?appDefault('theme'):srStorage.getItem('sr125-theme')||appDefault('theme')}
 
 // 050: saved defaults are independent of the startup snapshot.
 function savedAppDefaults(){return defaultNormalize(defaultRead('appDefaults')?.values)}
 function mergeBackupDefaults(raw,warnings){if(raw===undefined)return null;if(!raw||raw.version!==1||!raw.values||typeof raw.values!=='object'||Array.isArray(raw.values)){warnings.push('管理者初期値：未対応または不正な形式');return null}let values=savedAppDefaults();for(const spec of defaultSpecs){let k=spec[0];if(!Object.hasOwn(raw.values,k))continue;if(defaultValid(spec,raw.values[k]))values[k]=raw.values[k];else warnings.push('管理者初期値：'+spec[1]);}return {version:1,values};}
+
+function srRefreshDefaults(){managedDefaults=savedAppDefaults();defaultTest=srStorage.getItem("appDefaultsMode")==="app";}

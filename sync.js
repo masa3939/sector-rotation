@@ -1,7 +1,7 @@
 
 let sessionKey='',busy=false;const base='https://api.github.com/repos/masa3939/sector-data';
-function getPref(k){try{return localStorage.getItem(k)||''}catch{return ''}}
-function putPref(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch{throw Error('設定を保存できません')}}
+function getPref(k){try{return srStorage.getItem(k)||''}catch{return ''}}
+function putPref(k,v){try{if(v)srStorage.setItem(k,v);else srStorage.removeItem(k)}catch{throw Error('設定を保存できません')}}
 function msg(t){$('syncmsg').textContent=t;$('mainmsg').textContent=t}
 function key(){return $('token').value.trim()||sessionKey||getPref('sr12-key')}
 async function api(path,k){let r=await fetch(base+path,{headers:{Authorization:'Bearer '+k,Accept:'application/vnd.github+json'},cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('GitHub HTTP '+r.status);return r}
