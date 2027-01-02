@@ -495,8 +495,7 @@ html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #dashb
 #dashboardpage .obsDate81{font-family:inherit;font-size:var(--fs-note);font-weight:400;color:var(--muted);line-height:1.25;white-space:nowrap;text-align:right;margin-left:auto;font-variant-numeric:tabular-nums}
 #dashboardpage .obsMeta81{text-align:right;margin:-6px 0 4px;line-height:1.2}#dashboardpage #wave69 .obsMeta81{margin:2px 0 0}#dashboardpage .obsMeta81 small{font-size:10px;color:var(--muted)}
 
-/* 079-61 trial: temporary frame interval report */
-.swapTiming82{display:block;color:var(--muted);font-size:10px;line-height:1.3;margin:3px 0;overflow-wrap:anywhere}.mapSwap81{will-change:transform,opacity}
+.mapSwap81{will-change:transform,opacity}
 /* 079-61-02 / 079-62 / 079-63 */
 .mapSwap83>svg,.mapSwap83>canvas{display:block;width:100%;height:100%;margin:0;padding:0;max-width:none;max-height:none}
 #dashboardpage .obsMeta81,#dashboardpage .dashDaily[hidden]{display:none!important}
@@ -534,3 +533,8 @@ html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"],[data-t
 #dashboardpage .tapHint173.play173{animation:tap173 1s ease-in-out 2}
 @keyframes tap173{0%,100%{transform:translate(-50%,0)}55%{transform:translate(calc(-50% + var(--tap-dx)),var(--tap-dy))}}
 @media(prefers-reduced-motion:reduce){#dashboardpage .tapHint173.play173{animation:none}}
+
+/* 079-70 / 079-50-06 */
+#dashboardpage .tapHint173>span{transform:translateX(2em)}
+#dashboardpage #canvas69{touch-action:none;cursor:grab}
+#dashboardpage #canvas69:active{cursor:grabbing}
