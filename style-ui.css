@@ -494,3 +494,6 @@ html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #dashb
 #dashboardpage .obsHead81{display:flex;align-items:center;justify-content:space-between;gap:4px}
 #dashboardpage .obsDate81{font-family:inherit;font-size:var(--fs-note);font-weight:400;color:var(--muted);line-height:1.25;white-space:nowrap;text-align:right;margin-left:auto;font-variant-numeric:tabular-nums}
 #dashboardpage .obsMeta81{text-align:right;margin:-6px 0 4px;line-height:1.2}#dashboardpage #wave69 .obsMeta81{margin:2px 0 0}#dashboardpage .obsMeta81 small{font-size:10px;color:var(--muted)}
+
+/* 079-61 trial: temporary frame interval report */
+.swapTiming82{display:block;color:var(--muted);font-size:10px;line-height:1.3;margin:3px 0;overflow-wrap:anywhere}.mapSwap81{will-change:transform,opacity}

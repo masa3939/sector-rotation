@@ -85,3 +85,5 @@ v1.6.79 / 079-58-02: mini preview width 24.5%, background alpha .4, border alpha
 v1.6.80 / 079-58-03–06: collapsed 3D settings, always-visible map chips, independent return graph chips (all rankings unchanged), third synchronized replay control. Device verification pending.
 
 v1.6.81 / 079-58-07, 079-59-01–03, 079-60: inline chips, reciprocal inset and animated swap, synchronized observation headings.
+
+v1.6.82 / 079-61 trial: expansion-priority 450ms swap, map-only preparation, temporary rAF interval report. Device verification pending.
