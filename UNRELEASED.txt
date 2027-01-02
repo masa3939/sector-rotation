@@ -87,3 +87,5 @@ v1.6.80 / 079-58-03–06: collapsed 3D settings, always-visible map chips, indep
 v1.6.81 / 079-58-07, 079-59-01–03, 079-60: inline chips, reciprocal inset and animated swap, synchronized observation headings.
 
 v1.6.82 / 079-61 trial: expansion-priority 450ms swap, map-only preparation, temporary rAF interval report. Device verification pending.
+
+1.6.83: 079-61-02 target drawable snapshot; 079-62-01/02 observation headings and info dialog; 079-63 playback date highlight. Trial, device confirmation pending.
