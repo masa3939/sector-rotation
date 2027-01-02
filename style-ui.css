@@ -525,3 +525,12 @@ html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"],[data-t
 #dashboardpage :is(#dashSelect69,#dashReturnLegend) .legend.sectorRows172{display:grid;grid-template-columns:minmax(0,1fr);width:max-content;max-width:100%;gap:6px}
 #dashboardpage :is(#dashSelect69,#dashReturnLegend) .sectorRow172{display:flex;flex-wrap:wrap;gap:3px;align-items:center;min-width:0}
 #dashboardpage :is(#dashSelect69,#dashReturnLegend) .sectorRow172:last-child button:last-child{flex:1 0 auto}
+
+/* 079-68: zero-layout-impact guide, text and hand move together. */
+#dashboardpage{position:relative}
+#dashboardpage .tapHint173{position:absolute;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:5px;line-height:10px;font-size:9px;font-weight:700;white-space:nowrap;color:var(--muted);transform:translateX(-50%)}
+#dashboardpage .tapHint173[hidden]{display:none}
+#dashboardpage .tapHint173 svg{display:block;flex:none;overflow:visible;transform:rotate(-135deg)}
+#dashboardpage .tapHint173.play173{animation:tap173 1s ease-in-out 2}
+@keyframes tap173{0%,100%{transform:translate(-50%,0)}55%{transform:translate(calc(-50% - 42px),42px)}}
+@media(prefers-reduced-motion:reduce){#dashboardpage .tapHint173.play173{animation:none}}
