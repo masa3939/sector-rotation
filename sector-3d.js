@@ -1,7 +1,7 @@
 // 079-50: display-only weekly abstraction, fixed data bounds, view-dependent fit.
 function sector3d69(canvas,rows,index,mode,selection,angle,tilt,sharedScale,mini=false){
  const actual=canvas.clientWidth;if(!actual)return;const w=mini?360:actual;const h=Math.round(w*.88),dpr=Math.min(3,devicePixelRatio||1);const ratio=actual/w;canvas.style.height=Math.round(h*ratio)+'px';canvas.width=Math.round(actual*dpr);canvas.height=Math.round(h*ratio*dpr);const c=canvas.getContext('2d');c.scale(dpr*ratio,dpr*ratio);
- c.fillStyle='#F0F2F5';c.fillRect(w*30/360,w*15/360,w*300/360,w*270/360);
+ if(!mini){c.fillStyle='#F0F2F5';c.fillRect(w*30/360,w*15/360,w*300/360,w*270/360);}
  const fg='#475569',grid='#94A3B8',axis='#64748B',quadrants=['#dce9fa','#d9f0e5','#f5dce3','#f6ebd2'],window=Array.from({length:Math.min(20,Math.floor(index)+1)},(_,j)=>replaySample72(rows,index-Math.min(19,Math.floor(index))+j)),scale=rows.slice(-119);
  const {sx,sy}=sharedScale,sz=Math.max(.1,...scale.map(r=>Math.abs(r[mode])).filter(Number.isFinite));
  const a=angle*Math.PI/180,b=tilt*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),sb=Math.sin(b),cb=Math.cos(b),k=Math.min((w-28)/(2*(Math.abs(ca)+Math.abs(sa))),(h-30)/(2*((Math.abs(sa)+Math.abs(ca))*sb+1.2*cb)));

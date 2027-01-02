@@ -471,4 +471,4 @@ html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #dashb
 #dashOpp .dashTable td:nth-child(4),#dashOpp .dashTable td:nth-child(5){text-align:right;font-variant-numeric:tabular-nums}
 
 /* 079-58-01: independent, non-intercepting inset inside the 2D plot. */
-#dashMini78{position:absolute;right:9.5%;top:10%;width:35%;background:rgba(240,242,245,.93);border:1px solid #94A3B8;border-radius:5px;overflow:hidden;pointer-events:none;box-sizing:border-box}#dashMini78[hidden]{display:none}#miniCanvas78{display:block;width:100%}
+#dashMini78{position:absolute;right:9.5%;top:10%;width:24.5%;background:rgba(240,242,245,.4);border:1px solid rgba(148,163,184,.45);border-radius:5px;overflow:hidden;pointer-events:none;box-sizing:border-box}#dashMini78[hidden]{display:none}#miniCanvas78{display:block;width:100%}
