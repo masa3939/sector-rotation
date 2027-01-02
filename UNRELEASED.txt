@@ -91,3 +91,5 @@ v1.6.82 / 079-61 trial: expansion-priority 450ms swap, map-only preparation, tem
 1.6.83: 079-61-02 target drawable snapshot; 079-62-01/02 observation headings and info dialog; 079-63 playback date highlight. Trial, device confirmation pending.
 
  v1.7.0 / 079-61-03: stationary outgoing snapshot, incoming-only 450ms expansion, 120ms mini fade; timing retained. Device verification pending. 079-62-03 remains pending.
+
+1.7.1 — 079-62-03 observation date CSS specificity fix; 079-64-01/02 remove replay labels and match floating navigation glass; 079-65 restore SPY daily change to market panel.
