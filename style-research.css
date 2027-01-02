@@ -207,3 +207,7 @@ html[data-theme="black"] .rasrSubBody select{background:#282828}
 /* 079-21/23: prevent iOS focus zoom and match the quantity field palette. */
 #operationpage .signalAmounts input[data-extra]{font-size:16px;background:#fff;color:#111;border:1px solid #ccc;box-sizing:border-box;font-variant-numeric:tabular-nums}
 #operationpage .signalItem .signalQty input{font-size:16px}
+
+/* 079-66: operation quantity controls only. */
+#operationpage .signalItem .signalQty button{color:var(--qty-symbol,#333);border-color:var(--qty-outline,var(--accent))}
+#operationpage .signalItem .signalQty input:not(.invalid){border-color:var(--qty-outline,var(--accent))}

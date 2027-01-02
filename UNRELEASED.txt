@@ -93,3 +93,5 @@ v1.6.82 / 079-61 trial: expansion-priority 450ms swap, map-only preparation, tem
  v1.7.0 / 079-61-03: stationary outgoing snapshot, incoming-only 450ms expansion, 120ms mini fade; timing retained. Device verification pending. 079-62-03 remains pending.
 
 1.7.1 — 079-62-03 observation date CSS specificity fix; 079-64-01/02 remove replay labels and match floating navigation glass; 079-65 restore SPY daily change to market panel.
+
+v1.7.2 / 079-66, 079-67: quantity control contrast and theme outlines; shared sector rows with only final lower button expanded. iPhone verification pending.

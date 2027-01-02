@@ -516,3 +516,12 @@ html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #dashb
 #dashboardpage :is(#dashDay70,#dashDay77,#dashDay80){background:color-mix(in srgb,var(--card) 45%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 html:is([data-theme=black],[data-theme=navy],[data-theme=graphite]) #dashboardpage :is(#dashDay70,#dashDay77,#dashDay80){background:color-mix(in srgb,var(--card) 60%,transparent)}
 }
+
+/* 079-66: quantity controls, all eight theme palettes. */
+html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"],[data-theme="light"],[data-theme="lightpink"],[data-theme="lightblue"],[data-theme="lightgreen"],[data-theme="lightorange"]){--qty-symbol:#333333;--qty-outline:var(--accent)}
+#holdingspage .holdingsQty button{color:var(--qty-symbol,#333);border-color:var(--qty-outline,var(--accent))}
+#holdingspage .holdingsQty input:not(.invalid){border-color:var(--qty-outline,var(--accent))}
+/* 079-67: shared six/five rows, only the final lower button grows. */
+#dashboardpage :is(#dashSelect69,#dashReturnLegend) .legend.sectorRows172{display:grid;grid-template-columns:minmax(0,1fr);width:max-content;max-width:100%;gap:6px}
+#dashboardpage :is(#dashSelect69,#dashReturnLegend) .sectorRow172{display:flex;flex-wrap:wrap;gap:3px;align-items:center;min-width:0}
+#dashboardpage :is(#dashSelect69,#dashReturnLegend) .sectorRow172:last-child button:last-child{flex:1 0 auto}
