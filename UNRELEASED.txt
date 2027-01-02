@@ -81,3 +81,5 @@ v1.6.77 / 079-57-01–04: mirrored replay controls, compact sector chips, indepe
 v1.6.78 / 079-58-01: synchronized label-free 3D inset in 2D map; full 3D unchanged.
 
 v1.6.79 / 079-58-02: mini preview width 24.5%, background alpha .4, border alpha .45; remove opaque canvas backing only in mini mode. Normal 3D and ribbon/grid unchanged. iPhone visual verification pending.
+
+v1.6.80 / 079-58-03–06: collapsed 3D settings, always-visible map chips, independent return graph chips (all rankings unchanged), third synchronized replay control. Device verification pending.
