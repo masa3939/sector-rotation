@@ -62,14 +62,13 @@ function replaySwap81(view){
  const outgoing=snapshot(oldDraw,a);r.swapping81=true;r.view=view;replayRender69(true);
  const targetDraw=drawable(view==='2D'?$('dashGraph'):$('dash3d69')),endDraw=view==='2D'?$('miniCanvas78'):$('mini2d81').querySelector('svg');
  if(!targetDraw||!endDraw){outgoing.remove();r.swapping81=false;replaySchedule69();return;}
- const target=targetDraw.getBoundingClientRect(),end=endDraw.getBoundingClientRect(),incoming=snapshot(targetDraw,target);incoming.style.zIndex='6';stage.classList.add('swapping81');
+ const target=targetDraw.getBoundingClientRect(),end=endDraw.getBoundingClientRect(),incoming=snapshot(targetDraw,target);incoming.style.zIndex='6';incoming.style.background='var(--bg, #f0f2f5)';stage.classList.add('swapping81');
  const motion=(from,to)=>`translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width},${to.height/from.height})`;
  const opts={duration:450,easing:'linear',fill:'forwards'},ease='cubic-bezier(.2,.75,.25,1)';
- outgoing.animate([{transform:'none',opacity:1},{transform:'none',opacity:.22,offset:.22,easing:ease},{transform:motion(a,end),opacity:.4}],opts);
- const anim=incoming.animate([{transform:motion(target,b),opacity:.85,easing:ease},{transform:'translate(0px,0px) scale(1,1)',opacity:1}],opts);
+ const anim=incoming.animate([{transform:motion(target,b),opacity:1,easing:ease},{transform:'translate(0px,0px) scale(1,1)',opacity:1}],opts);
  const prep=performance.now()-started,intervals=[];let previous=null,raf=0,done=false;
  function measure(t){if(done)return;if(previous!==null)intervals.push(t-previous);previous=t;raf=requestAnimationFrame(measure);}raf=requestAnimationFrame(measure);
- const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);outgoing.remove();incoming.remove();stage.classList.remove('swapping81');r.swapping81=false;const max=intervals.length?Math.max(...intervals):0,avg=intervals.length?intervals.reduce((a,b)=>a+b,0)/intervals.length:0;report.textContent=intervals.length?`切替 ${view}｜準備 ${prep.toFixed(1)}ms｜平均 ${avg.toFixed(1)}ms｜最大 ${max.toFixed(1)}ms｜34ms超 ${intervals.filter(x=>x>34).length}/${intervals.length}`:'切替計測：サンプル不足';replaySchedule69();};anim.onfinish=finish;anim.oncancel=finish;
+ const finish=()=>{if(done)return;done=true;cancelAnimationFrame(raf);outgoing.remove();incoming.remove();stage.classList.remove('swapping81');r.swapping81=false;const max=intervals.length?Math.max(...intervals):0,avg=intervals.length?intervals.reduce((a,b)=>a+b,0)/intervals.length:0;report.textContent=intervals.length?`切替 ${view}｜準備 ${prep.toFixed(1)}ms｜平均 ${avg.toFixed(1)}ms｜最大 ${max.toFixed(1)}ms｜34ms超 ${intervals.filter(x=>x>34).length}/${intervals.length}`:'切替計測：サンプル不足';replaySchedule69();};anim.onfinish=()=>{finish();mini.animate([{opacity:0},{opacity:1}],{duration:120,easing:'ease-out'});};anim.oncancel=finish;
 }
 
 // 079-62 / 079-63: stable observation headings and shared information dialog.

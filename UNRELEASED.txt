@@ -89,3 +89,5 @@ v1.6.81 / 079-58-07, 079-59-01–03, 079-60: inline chips, reciprocal inset and 
 v1.6.82 / 079-61 trial: expansion-priority 450ms swap, map-only preparation, temporary rAF interval report. Device verification pending.
 
 1.6.83: 079-61-02 target drawable snapshot; 079-62-01/02 observation headings and info dialog; 079-63 playback date highlight. Trial, device confirmation pending.
+
+ v1.7.0 / 079-61-03: stationary outgoing snapshot, incoming-only 450ms expansion, 120ms mini fade; timing retained. Device verification pending. 079-62-03 remains pending.
