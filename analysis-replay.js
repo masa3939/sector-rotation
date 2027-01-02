@@ -90,6 +90,8 @@ function replayHint173(){
  const b=button.getBoundingClientRect(),r=root.getBoundingClientRect();
  // SVG fingertip (7.5,-.5) relative to viewBox center (12,15), rotated -135deg.
  const a=-135*Math.PI/180,fx=((-4.5)*Math.cos(a)-(-15.5)*Math.sin(a))*18/34,fy=((-4.5)*Math.sin(a)+(-15.5)*Math.cos(a))*18/34;
- const distance=42;hint.style.left=(b.left+b.width/2-r.left+distance-fx)+'px';hint.style.top=(b.top+b.height/2-r.top-distance-fy-23)+'px';
+ // 079-69: reference image button width 138, center (175,826); fingertip (250,675) to (200,750).
+ const unit=b.width/138;hint.style.left=(b.left+b.width/2-r.left+75*unit-fx)+'px';hint.style.top=(b.top+b.height/2-r.top-151*unit-fy-24)+'px';
+ hint.style.setProperty('--tap-dx',(-50*unit)+'px');hint.style.setProperty('--tap-dy',(75*unit)+'px');
  void hint.offsetWidth;hint.classList.add('play173');
 }

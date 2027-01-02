@@ -532,5 +532,5 @@ html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"],[data-t
 #dashboardpage .tapHint173[hidden]{display:none}
 #dashboardpage .tapHint173 svg{display:block;flex:none;overflow:visible;transform:rotate(-135deg)}
 #dashboardpage .tapHint173.play173{animation:tap173 1s ease-in-out 2}
-@keyframes tap173{0%,100%{transform:translate(-50%,0)}55%{transform:translate(calc(-50% - 42px),42px)}}
+@keyframes tap173{0%,100%{transform:translate(-50%,0)}55%{transform:translate(calc(-50% + var(--tap-dx)),var(--tap-dy))}}
 @media(prefers-reduced-motion:reduce){#dashboardpage .tapHint173.play173{animation:none}}
