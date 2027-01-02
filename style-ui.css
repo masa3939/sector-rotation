@@ -459,3 +459,13 @@ html:is([data-theme="black"],[data-theme="navy"],[data-theme="graphite"]) #dashb
 #dashboardpage #wave69{margin-top:15px}
 #dashboardpage .returnRank76{margin:15px 0 5px}
 #dashboardpage #dashReturns .dashTable td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums}
+/* 079-57: mirrored playback controls and compact sector chips */
+#dashboardpage #dashDay77{margin:4px 0 15px}
+#dashDay77 input{width:100%;accent-color:var(--accent);margin:3px 0}#dashDay77 .row{margin:0}
+#play77{flex:none;width:34px;height:32px;padding:0;color:var(--accent);font-size:15px}
+#dashboardpage #speed77{flex:none;width:40px;height:32px;padding:0;color:var(--accent);font-size:12px;border-color:var(--accent)}
+#dashboardpage #loop77{flex:none;width:32px;height:32px;padding:0;color:var(--muted);font-size:21px}#dashboardpage #loop77[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+#dashSelect69 .legend{display:flex;flex-wrap:wrap;gap:6px 3px;margin:8px 0 12px}
+#dashSelect69 .legend button{font-size:11px;line-height:1.25;padding:3px 5px;min-height:0;white-space:nowrap;border-radius:4px;color:var(--muted);background:transparent}
+#dashSelect69 .legend button span{color:var(--muted);margin-right:3px}#dashSelect69 .legend button.on{color:var(--fg);background:var(--btn);border-color:var(--sector77,var(--border2))}#dashSelect69 .legend button.on span{color:var(--sector77)}
+#dashOpp .dashTable td:nth-child(4),#dashOpp .dashTable td:nth-child(5){text-align:right;font-variant-numeric:tabular-nums}

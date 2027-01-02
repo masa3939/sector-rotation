@@ -1,1 +1,1 @@
-const APP_VERSION='1.6.76';
+const APP_VERSION='1.6.77';
