@@ -1,6 +1,6 @@
 // 079-50: display-only weekly abstraction, fixed data bounds, view-dependent fit.
-function sector3d69(canvas,rows,index,mode,selection,angle,tilt,sharedScale){
- const w=canvas.clientWidth;if(!w)return;const h=Math.round(w*.88),dpr=Math.min(3,devicePixelRatio||1);canvas.style.height=h+'px';canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const c=canvas.getContext('2d');c.scale(dpr,dpr);
+function sector3d69(canvas,rows,index,mode,selection,angle,tilt,sharedScale,mini=false){
+ const actual=canvas.clientWidth;if(!actual)return;const w=mini?360:actual;const h=Math.round(w*.88),dpr=Math.min(3,devicePixelRatio||1);const ratio=actual/w;canvas.style.height=Math.round(h*ratio)+'px';canvas.width=Math.round(actual*dpr);canvas.height=Math.round(h*ratio*dpr);const c=canvas.getContext('2d');c.scale(dpr*ratio,dpr*ratio);
  c.fillStyle='#F0F2F5';c.fillRect(w*30/360,w*15/360,w*300/360,w*270/360);
  const fg='#475569',grid='#94A3B8',axis='#64748B',quadrants=['#dce9fa','#d9f0e5','#f5dce3','#f6ebd2'],window=Array.from({length:Math.min(20,Math.floor(index)+1)},(_,j)=>replaySample72(rows,index-Math.min(19,Math.floor(index))+j)),scale=rows.slice(-119);
  const {sx,sy}=sharedScale,sz=Math.max(.1,...scale.map(r=>Math.abs(r[mode])).filter(Number.isFinite));
@@ -8,11 +8,11 @@ function sector3d69(canvas,rows,index,mode,selection,angle,tilt,sharedScale){
  const p=(x,y,z)=>[w/2+k*(x*ca-y*sa),h/2-k*((x*sa+y*ca)*sb+z*cb)];
  function line(u,v,color,alpha=1,width=1){c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.beginPath();c.moveTo(...u);c.lineTo(...v);c.stroke();c.globalAlpha=1;}
  function poly(points,col,alpha=1){c.globalAlpha=alpha;c.fillStyle=col;c.beginPath();c.moveTo(...points[0]);points.slice(1).forEach(q=>c.lineTo(...q));c.closePath();c.fill();c.globalAlpha=1;}
- const current=replaySample72(rows,index);if(!Number.isFinite(current[mode])){c.fillStyle=fg;c.font='13px sans-serif';c.fillText('市場強度のデータ不足',12,20);return;}const z=current[mode]/sz;
+ const current=replaySample72(rows,index);if(!Number.isFinite(current[mode])){c.fillStyle=fg;c.font='13px sans-serif';if(!mini)c.fillText('市場強度のデータ不足',12,20);return;}const z=current[mode]/sz;
  for(const [x0,y0,x1,y1,q] of [[-1,0,0,1,1],[0,0,1,1,2],[-1,-1,0,0,3],[0,-1,1,0,4]])poly([[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(v=>p(...v,z)),quadrants[q-1],1);
  if(tilt!==90)for(const zz of [-1,0,1])for(const n of [-1,0,1]){line(p(n,-1,zz),p(n,1,zz),grid,1,1);line(p(-1,n,zz),p(1,n,zz),grid,1,1);}
  line(p(0,0,-1.2),p(0,0,1.2),axis,1,1.4);line(p(-1,0,z),p(1,0,z),axis,1,1);line(p(0,-1,z),p(0,1,z),axis,1,1);
- const label=(q,text,col)=>{c.fillStyle=col;c.font='11px sans-serif';c.fillText(text,Math.max(2,Math.min(w-c.measureText(text).width-2,q[0]+4)),Math.max(12,Math.min(h-3,q[1]-5)));};
+ const label=(q,text,col)=>{if(mini)return;c.fillStyle=col;c.font='11px sans-serif';c.fillText(text,Math.max(2,Math.min(w-c.measureText(text).width-2,q[0]+4)),Math.max(12,Math.min(h-3,q[1]-5)));};
  // Convex quadratic smoothing in 3D; endpoints exact, no future points.
  // Smooth the weekly anchors in 3D, then form a single screen-space ribbon.
  function drawRun(run,col){if(!run.length)return;const anchors=run.filter((_,i)=>i===0||(run.length-1-i)%5===0);let sm=anchors;for(let pass=0;pass<3;pass++)sm=sm.map((v,i)=>i===0||i===sm.length-1?v:v.map((n,j)=>.2*n+.4*sm[i-1][j]+.4*sm[i+1][j]));

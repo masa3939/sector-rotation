@@ -77,3 +77,5 @@ v1.6.75 / 079-55-01–04: 3D background uses 2D plot bounds; inline view tabs, r
 v1.6.76 / 079-56-01–08: shared replay controls, loop, fixed return chart and animated ranks, flat headings.
 
 v1.6.77 / 079-57-01–04: mirrored replay controls, compact sector chips, independent 3D pose controls, as-of expectation ranking cache and animated rows. Device verification pending.
+
+v1.6.78 / 079-58-01: synchronized label-free 3D inset in 2D map; full 3D unchanged.
